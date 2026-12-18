@@ -202,7 +202,7 @@ document.querySelectorAll('[data-reset]').forEach(button => {
     showCatalog();
   });
 });
-document.querySelector('a[href="#top-picks"]').addEventListener('click', () => resetCatalog());
+nav.querySelector('a[href="#top-picks"]').addEventListener('click', () => resetCatalog());
 
 results.addEventListener('click', event => {
   const button = event.target.closest('.save');
