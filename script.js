@@ -126,85 +126,20 @@ window.addEventListener('scroll', function() {
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isMobile = window.innerWidth < 768;
 
-const observerOptions = {
-    threshold: 0.1,
-    rootMargin: isMobile ? '0px 0px -30px 0px' : '0px 0px -50px 0px'
-};
-
-const observer = new IntersectionObserver(function(entries) {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('fade-in');
-            observer.unobserve(entry.target);
-        }
+if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('fade-in');
+                observer.unobserve(entry.target);
+            }
+        });
     });
-}, observerOptions);
 
-// Enhanced scroll-triggered animations
-document.addEventListener('DOMContentLoaded', function() {
-    if (!prefersReducedMotion) {
-        // Product cards with staggered animation
-        const productCards = document.querySelectorAll('.product-card');
-        productCards.forEach((el, index) => {
-            el.style.transition = isMobile 
-                ? 'opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), transform 0.6s cubic-bezier(0.4, 0, 0.2, 1)' 
-                : 'opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), transform 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
-            el.style.transitionDelay = `${Math.min(index * 0.1, 0.5)}s`;
-            observer.observe(el);
-        });
-        
-        // Category cards
-        const categoryCards = document.querySelectorAll('.category-card');
-        categoryCards.forEach((el, index) => {
-            el.style.transition = isMobile 
-                ? 'opacity 0.5s ease, transform 0.5s ease' 
-                : 'opacity 0.7s ease, transform 0.7s ease';
-            el.style.transitionDelay = `${Math.min(index * 0.08, 0.4)}s`;
-            observer.observe(el);
-        });
-        
-        // Article cards
-        const articleCards = document.querySelectorAll('.article-card');
-        articleCards.forEach((el, index) => {
-            el.style.transition = isMobile 
-                ? 'opacity 0.5s ease, transform 0.5s ease' 
-                : 'opacity 0.7s ease, transform 0.7s ease';
-            el.style.transitionDelay = `${Math.min(index * 0.08, 0.4)}s`;
-            observer.observe(el);
-        });
-        
-        // Trust items with enhanced animation
-        const trustItems = document.querySelectorAll('.trust-item');
-        trustItems.forEach((el, index) => {
-            el.style.transition = isMobile 
-                ? 'opacity 0.6s ease-out, transform 0.6s ease-out' 
-                : 'opacity 0.8s ease-out, transform 0.8s ease-out';
-            el.style.transitionDelay = `${Math.min(index * 0.1, 0.5)}s`;
-            observer.observe(el);
-        });
-        
-        // About section fade-in animation
-        const aboutContent = document.querySelector('.about-content');
-        if (aboutContent) {
-            aboutContent.style.opacity = '0';
-            aboutContent.style.transform = 'translateY(30px)';
-            aboutContent.style.transition = isMobile 
-                ? 'opacity 0.6s ease-out, transform 0.6s ease-out' 
-                : 'opacity 0.8s ease-out, transform 0.8s ease-out';
-            
-            const aboutObserver = new IntersectionObserver(function(entries) {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('fade-in');
-                        aboutObserver.unobserve(entry.target);
-                    }
-                });
-            }, observerOptions);
-            
-            aboutObserver.observe(aboutContent);
-        }
-    }
-});
+    document.querySelectorAll('.product-card, .trust-item, .about-content').forEach(element => {
+        revealObserver.observe(element);
+    });
+}
 
 // ============================================
 // CONTACT FORM HANDLING WITH EMAILJS
