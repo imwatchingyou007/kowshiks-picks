@@ -1,461 +1,389 @@
-// ============================================
-// CURRENCY: All prices displayed in INR (₹) - Indian Rupees
-// Currency updated to INR
-// ============================================
+'use strict';
 
-// ============================================
-// SMOOTH SCROLLING FOR INTERNAL LINKS
-// ============================================
-document.addEventListener('DOMContentLoaded', function() {
-    // Smooth scrolling for all anchor links
-    const links = document.querySelectorAll('a[href^="#"]');
-    
-    links.forEach(link => {
-        link.addEventListener('click', function(e) {
-            const href = this.getAttribute('href');
-            
-            // Skip if it's just "#"
-            if (href === '#' || href === '') {
-                return;
-            }
-            
-            const target = document.querySelector(href);
-            
-            if (target) {
-                e.preventDefault();
-                
-                const headerHeight = document.querySelector('.header').offsetHeight;
-                const targetPosition = target.offsetTop - headerHeight;
-                
-                window.scrollTo({
-                    top: targetPosition,
-                    behavior: 'smooth'
-                });
-                
-                // Close mobile menu if open
-                const navMenu = document.getElementById('navMenu');
-                const navToggle = document.getElementById('navToggle');
-                if (navMenu.classList.contains('active')) {
-                    navMenu.classList.remove('active');
-                    navToggle.classList.remove('active');
-                }
-            }
-        });
-    });
-});
+const root = document.documentElement;
+const byId = id => document.getElementById(id);
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-// ============================================
-// MOBILE NAVIGATION TOGGLE - ENHANCED
-// ============================================
-const navToggle = document.getElementById('navToggle');
-const navMenu = document.getElementById('navMenu');
-
-if (navToggle && navMenu) {
-    // Toggle menu
-    navToggle.addEventListener('click', function(e) {
-        e.stopPropagation();
-        navMenu.classList.toggle('active');
-        navToggle.classList.toggle('active');
-        
-        // Prevent body scroll when menu is open
-        if (navMenu.classList.contains('active')) {
-            document.body.style.overflow = 'hidden';
-        } else {
-            document.body.style.overflow = '';
-        }
-    });
-    
-    // Close menu when clicking on a link
-    const navLinks = navMenu.querySelectorAll('.nav-link');
-    navLinks.forEach(link => {
-        link.addEventListener('click', function() {
-            navMenu.classList.remove('active');
-            navToggle.classList.remove('active');
-            document.body.style.overflow = '';
-        });
-    });
-    
-    // Close menu when clicking outside
-    document.addEventListener('click', function(e) {
-        const isClickInsideNav = navMenu.contains(e.target);
-        const isClickOnToggle = navToggle.contains(e.target);
-        
-        if (!isClickInsideNav && !isClickOnToggle && navMenu.classList.contains('active')) {
-            navMenu.classList.remove('active');
-            navToggle.classList.remove('active');
-            document.body.style.overflow = '';
-        }
-    });
-    
-    // Close menu on escape key
-    document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape' && navMenu.classList.contains('active')) {
-            navMenu.classList.remove('active');
-            navToggle.classList.remove('active');
-            document.body.style.overflow = '';
-        }
-    });
-    
-    // Prevent menu from opening on desktop (if window is resized)
-    window.addEventListener('resize', function() {
-        if (window.innerWidth >= 768) {
-            navMenu.classList.remove('active');
-            navToggle.classList.remove('active');
-            document.body.style.overflow = '';
-        }
-    });
+function persist(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // Theme and saved items still work for this page visit.
+  }
 }
 
-// ============================================
-// HEADER SCROLL EFFECT
-// ============================================
-const header = document.getElementById('header');
-
-window.addEventListener('scroll', function() {
-    if (window.scrollY > 100) {
-        header.classList.add('scrolled');
-    } else {
-        header.classList.remove('scrolled');
-    }
+const themeToggle = byId('themeToggle');
+function applyTheme(theme) {
+  root.dataset.theme = theme;
+  const next = theme === 'light' ? 'dark' : 'light';
+  themeToggle.setAttribute('aria-label', 'Switch to ' + next + ' mode');
+}
+applyTheme(root.dataset.theme);
+themeToggle.addEventListener('click', () => {
+  applyTheme(root.dataset.theme === 'light' ? 'dark' : 'light');
+  persist('theme', root.dataset.theme);
 });
 
-// ============================================
-// SCROLL ANIMATIONS (FADE IN ON SCROLL) - ENHANCED
-// ============================================
-// Reduced motion for mobile performance
-const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const isMobile = window.innerWidth < 768;
+// Navigation
+const menu = byId('menu');
+const nav = byId('nav');
+function toggleMenu(open) {
+  menu.setAttribute('aria-expanded', String(open));
+  nav.classList.toggle('open', open);
+}
+menu.addEventListener('click', () => {
+  const open = !nav.classList.contains('open');
+  toggleMenu(open);
+  if (open) nav.querySelector('a').focus({ preventScroll: true });
+});
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target)) toggleMenu(false);
+});
+document.addEventListener('focusin', event => {
+  if (!event.target.closest('.bar')) toggleMenu(false);
+});
+window.matchMedia('(max-width: 940px)').addEventListener('change', () => toggleMenu(false));
 
-if (!prefersReducedMotion && 'IntersectionObserver' in window) {
-    const revealObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('fade-in');
-                observer.unobserve(entry.target);
-            }
-        });
-    });
+const header = nav.closest('header');
+const links = [...nav.querySelectorAll('a')];
+const sections = links.map(link => byId(link.hash.slice(1)));
+let currentLink;
+function updateNavigation() {
+  const offset = header.offsetHeight + 75;
+  const atEnd = Math.ceil(scrollY + innerHeight) >= root.scrollHeight;
+  const index = atEnd ? links.length - 1 : sections.findLastIndex(section => section.getBoundingClientRect().top <= offset);
+  const active = links[Math.max(0, index)];
+  if (currentLink === active) return;
+  currentLink?.removeAttribute('aria-current');
+  active.setAttribute('aria-current', 'location');
+  currentLink = active;
+}
+window.addEventListener('scroll', updateNavigation, { passive: true });
+window.addEventListener('resize', updateNavigation);
 
-    document.querySelectorAll('.product-card, .trust-item, .about-content').forEach(element => {
-        revealObserver.observe(element);
-    });
+// Index the static HTML once so product links are also usable without JavaScript.
+const catalog = byId('top-picks');
+const results = byId('results');
+const search = byId('search');
+const sort = byId('sort');
+const filters = [...document.querySelectorAll('[data-filter]')];
+const activeFilters = new Set();
+const savedButton = byId('saved');
+const queryRow = document.querySelector('.active-query');
+const empty = document.querySelector('.empty');
+let savedOnly = false;
+
+function normalise(value) {
+  return value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+}
+const products = [...results.querySelectorAll('.product')].map(card => {
+  const name = card.querySelector('h3').textContent;
+  const categories = card.dataset.categories.split('|');
+  const keywords = normalise([name, ...categories, card.dataset.tags,
+    card.querySelector('.category').textContent, card.querySelector('.badge').textContent].join(' '));
+  return {
+    card, name, categories, keywords, compactKeywords: keywords.replaceAll(' ', ''),
+    id: card.id,
+    price: Number(card.querySelector('data').value),
+    rating: Number(card.querySelector('.rating').textContent)
+  };
+});
+
+function readSaved() {
+  try {
+    const ids = JSON.parse(localStorage.getItem('kp-saved') || '[]');
+    return new Set(products.filter(product => Array.isArray(ids) && ids.includes(product.id)).map(product => product.id));
+  } catch {
+    return new Set();
+  }
+}
+let saved = readSaved();
+function updateBookmarks() {
+  byId('saved-count').textContent = saved.size;
+  savedButton.setAttribute('aria-label', 'Saved picks (' + saved.size + ')');
+  for (const { card, name, id } of products) {
+    const button = card.querySelector('.save');
+    button.setAttribute('aria-pressed', String(saved.has(id)));
+    button.setAttribute('aria-label', saved.has(id) ? 'Remove ' + name + ' from saved picks' : 'Save ' + name);
+  }
+}
+const orders = {
+  rating: (a, b) => b.rating - a.rating,
+  low: (a, b) => a.price - b.price,
+  high: (a, b) => b.price - a.price
+};
+
+function filterCatalog() {
+  const term = search.value.trim();
+  const words = normalise(term).split(' ');
+  const matches = products.filter(product =>
+    (!savedOnly || saved.has(product.id)) &&
+    (!activeFilters.size || product.categories.some(category => activeFilters.has(category))) &&
+    words.every(word => product.keywords.includes(word) || product.compactKeywords.includes(word))
+  );
+  for (const product of products) {
+    const card = product.card;
+    const hidden = !matches.includes(product);
+    if (card.hidden === hidden) continue;
+    card.hidden = hidden;
+    if (!hidden && !reducedMotion.matches) {
+      card.animate([{ opacity: .4, transform: 'translateY(5px)' }, { opacity: 1, transform: 'none' }], 180);
+    }
+  }
+  filters.forEach(button => {
+    const category = button.dataset.filter;
+    button.setAttribute('aria-pressed', String(category ? activeFilters.has(category) : !activeFilters.size));
+  });
+  savedButton.setAttribute('aria-pressed', String(savedOnly));
+  byId('catalog-title').textContent = savedOnly ? 'Saved Picks' : 'Top Picks';
+  byId('count').textContent = matches.length + (matches.length === 1 ? ' product' : ' products');
+  byId('explore').querySelector('span').textContent = term ? 'See results (' + matches.length + ')' : 'Explore Top Picks';
+  byId('clear-search').hidden = search.value.length === 0;
+  document.querySelector('kbd').hidden = !byId('clear-search').hidden;
+  const context = [];
+  if (savedOnly) context.push('Saved on this device');
+  if (term) context.push('Results for “' + term + '”');
+  if (activeFilters.has('Earbuds')) context.push('An over-ear alternative to earbuds');
+  if (activeFilters.has('Fitness')) context.push('For streaming workouts at home');
+  queryRow.hidden = context.length === 0;
+  queryRow.querySelector('span').textContent = context.join(' · ');
+  empty.hidden = matches.length > 0;
+  const noSaves = savedOnly && !saved.size;
+  empty.querySelector('h3').textContent = noSaves ? 'No saved picks yet' : 'No matching picks';
+  empty.querySelector('p').textContent = noSaves ? 'Use the bookmark on a product to save it here.' : 'Try a different search or remove a filter.';
+  updateNavigation();
 }
 
-// ============================================
-// CONTACT FORM HANDLING WITH EMAILJS
-// ============================================
-document.addEventListener("DOMContentLoaded", function () {
-    const form = document.getElementById("contact-form");
-    const statusMessage = document.getElementById("status-message");
-    
-    if (!form) return; // if contact form doesn't exist on this page
-    
-    form.addEventListener("submit", function (e) {
-        e.preventDefault(); // stop the page from reloading
-        
-        statusMessage.textContent = "Sending...";
-        statusMessage.className = "status-message";
-        
-        emailjs
-            .sendForm("service_1zj6hhg", "template_m8q6mpb", form)
-            .then(function () {
-                statusMessage.textContent = "Message sent successfully! I'll get back to you soon.";
-                statusMessage.className = "status-message success";
-                form.reset();
-            })
-            .catch(function () {
-                statusMessage.textContent = "Something went wrong. Please try again later.";
-                statusMessage.className = "status-message error";
-            });
-    });
-});
-
-// ============================================
-// NEWSLETTER FORM HANDLING
-// ============================================
-const newsletterForm = document.getElementById('newsletterForm');
-
-if (newsletterForm) {
-    newsletterForm.addEventListener('submit', function(e) {
-        e.preventDefault();
-        
-        const emailInput = this.querySelector('.newsletter-input');
-        const email = emailInput.value.trim();
-        
-        if (email) {
-            // Show success message (you can integrate with your backend later)
-            const button = this.querySelector('.btn-primary');
-            const originalText = button.textContent;
-            
-            button.textContent = 'Subscribed! ✓';
-            button.style.background = 'linear-gradient(135deg, #10b981, #34d399)';
-            
-            // Reset after 3 seconds
-            setTimeout(() => {
-                button.textContent = originalText;
-                button.style.background = '';
-                emailInput.value = '';
-            }, 3000);
-        }
-    });
+function showCatalog() {
+  catalog.focus({ preventScroll: true });
+  catalog.scrollIntoView({ block: 'start' });
 }
 
-// ============================================
-// PARALLAX EFFECT FOR HERO GLOWS - MOBILE OPTIMIZED
-// ============================================
-// Disable parallax on mobile for better performance
-if (!isMobile && !prefersReducedMotion) {
-    let ticking = false;
-    
-    window.addEventListener('scroll', function() {
-        if (!ticking) {
-            window.requestAnimationFrame(function() {
-                const scrolled = window.pageYOffset;
-                const glows = document.querySelectorAll('.hero-glow-1, .hero-glow-2, .hero-glow-3');
-                
-                glows.forEach((glow, index) => {
-                    const speed = 0.3 + (index * 0.1);
-                    const yPos = -(scrolled * speed);
-                    glow.style.transform = `translateY(${yPos}px)`;
-                });
-                
-                ticking = false;
-            });
-            ticking = true;
-        }
-    });
+function resetCatalog(onlySaved = false) {
+  search.value = '';
+  savedOnly = onlySaved;
+  activeFilters.clear();
+  byId('categories').scrollLeft = 0;
+  filterCatalog();
 }
 
-// ============================================
-// PRODUCT CARD HOVER ENHANCEMENT
-// ============================================
-document.addEventListener('DOMContentLoaded', function() {
-    const productCards = document.querySelectorAll('.product-card');
-    
-    productCards.forEach(card => {
-        card.addEventListener('mouseenter', function() {
-            this.style.transition = 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
-        });
-    });
+filters.forEach(button => {
+  button.addEventListener('click', () => {
+    const category = button.dataset.filter;
+    if (!category) activeFilters.clear();
+    else if (activeFilters.has(category)) activeFilters.delete(category);
+    else activeFilters.add(category);
+    filterCatalog();
+    button.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  });
 });
 
-// ============================================
-// ACTIVE NAV LINK HIGHLIGHTING
-// ============================================
-window.addEventListener('scroll', function() {
-    const sections = document.querySelectorAll('section[id]');
-    const navLinks = document.querySelectorAll('.nav-link');
-    
-    let current = '';
-    
-    sections.forEach(section => {
-        const sectionTop = section.offsetTop;
-        const sectionHeight = section.clientHeight;
-        const headerHeight = document.querySelector('.header').offsetHeight;
-        
-        if (window.pageYOffset >= sectionTop - headerHeight - 100) {
-            current = section.getAttribute('id');
-        }
-    });
-    
-    navLinks.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href') === `#${current}`) {
-            link.classList.add('active');
-        }
-    });
+sort.addEventListener('change', () => {
+  const ordered = sort.value === 'featured' ? products : [...products].sort(orders[sort.value]);
+  results.replaceChildren(...ordered.map(product => product.card));
 });
-
-// ============================================
-// BUTTON RIPPLE EFFECT
-// ============================================
-document.addEventListener('DOMContentLoaded', function() {
-    const buttons = document.querySelectorAll('.btn');
-    
-    buttons.forEach(button => {
-        button.addEventListener('click', function(e) {
-            const ripple = document.createElement('span');
-            const rect = this.getBoundingClientRect();
-            const size = Math.max(rect.width, rect.height);
-            const x = e.clientX - rect.left - size / 2;
-            const y = e.clientY - rect.top - size / 2;
-            
-            ripple.style.width = ripple.style.height = size + 'px';
-            ripple.style.left = x + 'px';
-            ripple.style.top = y + 'px';
-            ripple.classList.add('ripple');
-            
-            this.appendChild(ripple);
-            
-            setTimeout(() => {
-                ripple.remove();
-            }, 600);
-        });
-    });
+search.addEventListener('input', filterCatalog);
+byId('clear-search').addEventListener('click', () => {
+  search.value = '';
+  filterCatalog();
+  search.focus();
 });
+byId('finder').addEventListener('submit', event => {
+  event.preventDefault();
+  showCatalog();
+});
+savedButton.addEventListener('click', () => {
+  resetCatalog(!savedOnly);
+  showCatalog();
+});
+document.querySelectorAll('[data-reset]').forEach(button => {
+  button.addEventListener('click', () => {
+    resetCatalog();
+    showCatalog();
+  });
+});
+document.querySelector('a[href="#top-picks"]').addEventListener('click', () => resetCatalog());
 
-// Add ripple styles dynamically
-const style = document.createElement('style');
-style.textContent = `
-    .btn {
-        position: relative;
-        overflow: hidden;
-    }
-    
-    .ripple {
-        position: absolute;
-        border-radius: 50%;
-        background: rgba(255, 255, 255, 0.3);
-        transform: scale(0);
-        animation: ripple-animation 0.6s ease-out;
-        pointer-events: none;
-    }
-    
-    @keyframes ripple-animation {
-        to {
-            transform: scale(4);
-            opacity: 0;
-        }
-    }
-`;
-document.head.appendChild(style);
+results.addEventListener('click', event => {
+  const button = event.target.closest('.save');
+  if (!button) return;
+  const id = button.closest('.product').id;
+  if (saved.has(id)) saved.delete(id);
+  else saved.add(id);
+  persist('kp-saved', JSON.stringify([...saved]));
+  updateBookmarks();
+  if (savedOnly) {
+    filterCatalog();
+    (results.querySelector('.product:not([hidden]) .save') || empty.querySelector('button')).focus();
+  }
+});
+window.addEventListener('storage', event => {
+  if (event.key === 'kp-saved') {
+    saved = readSaved();
+    updateBookmarks();
+    filterCatalog();
+  }
+});
+updateBookmarks();
+filterCatalog();
 
-// ============================================
-// LAZY LOADING FOR IMAGES (if you add real images later)
-// ============================================
-if ('IntersectionObserver' in window) {
-    const imageObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const img = entry.target;
-                if (img.dataset.src) {
-                    img.src = img.dataset.src;
-                    img.removeAttribute('data-src');
-                    imageObserver.unobserve(img);
-                }
-            }
-        });
-    });
-    
-    document.querySelectorAll('img[data-src]').forEach(img => {
-        imageObserver.observe(img);
-    });
+// Native dialog keeps focus inside and restores it to the original trigger on close.
+const preview = byId('preview');
+const inner = preview.querySelector('.dialog-inner');
+const closeButton = preview.querySelector('.close');
+
+function showPreview(article) {
+  const isGuide = article.classList.contains('guide');
+  const image = article.querySelector('img').cloneNode();
+  image.loading = 'eager';
+  image.sizes = '700px';
+  const copy = document.createElement('div');
+  copy.className = 'reading';
+  const title = document.createElement('h2');
+  title.id = 'dialog-title';
+  title.textContent = article.querySelector('h3').textContent;
+  const label = article.querySelector(isGuide ? '.category' : '.meta').cloneNode(true);
+  copy.append(label, title, article.querySelector('template').content.cloneNode(true));
+  preview.classList.toggle('article', isGuide);
+  if (isGuide) {
+    inner.replaceChildren(image, copy);
+  } else {
+    const gallery = document.createElement('div');
+    gallery.className = 'dialog-image';
+    gallery.style.backgroundColor = getComputedStyle(article.querySelector('.photo')).backgroundColor;
+    gallery.append(image);
+    const purchase = document.createElement('div');
+    purchase.className = 'purchase';
+    purchase.append(article.querySelector('.price').cloneNode(true), article.querySelector('.amazon').cloneNode(true));
+    inner.replaceChildren(gallery, copy, purchase);
+  }
+  if (!preview.open) preview.showModal();
+  inner.scrollTop = 0;
+  closeButton.focus({ preventScroll: true });
 }
 
-// ============================================
-// CURRENCY UTILITIES - INR FORMATTING
-// ============================================
-/**
- * Format price in Indian Rupees (INR) with Indian numbering system
- * Currency updated to INR
- * 
- * @param {number} amount - The price amount to format
- * @returns {string} Formatted price string with ₹ symbol (e.g., ₹24,999 or ₹1,99,999)
- * 
- * @example
- * formatPriceINR(24999) // Returns "₹24,999"
- * formatPriceINR(199999) // Returns "₹1,99,999"
- */
-function formatPriceINR(amount) {
-    // Convert to number if string
-    const numAmount = typeof amount === 'string' ? parseFloat(amount.replace(/[₹,\s]/g, '')) : amount;
-    
-    // Indian numbering system: first 3 digits, then groups of 2
-    const formatted = new Intl.NumberFormat('en-IN', {
-        style: 'currency',
-        currency: 'INR',
-        minimumFractionDigits: 0,
-        maximumFractionDigits: 0
-    }).format(numAmount);
-    
-    return formatted;
-}
-
-/**
- * Format price range in INR
- * Currency updated to INR
- * 
- * @param {number} min - Minimum price
- * @param {number} max - Maximum price
- * @returns {string} Formatted price range (e.g., "₹24,999 - ₹34,999")
- */
-function formatPriceRangeINR(min, max) {
-    return `${formatPriceINR(min)} - ${formatPriceINR(max)}`;
-}
-
-// ============================================
-// DARK/LIGHT MODE TOGGLE
-// ============================================
-document.addEventListener('DOMContentLoaded', function() {
-    const themeToggle = document.getElementById('themeToggle');
-    const themeIcon = document.getElementById('themeIcon');
-    const html = document.documentElement;
-    
-    // Check for saved theme preference or default to dark mode
-    const currentTheme = localStorage.getItem('theme') || 'dark';
-    html.setAttribute('data-theme', currentTheme);
-    updateThemeIcon(currentTheme);
-    
-    if (themeToggle) {
-        themeToggle.addEventListener('click', function() {
-            const currentTheme = html.getAttribute('data-theme');
-            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-            
-            html.setAttribute('data-theme', newTheme);
-            localStorage.setItem('theme', newTheme);
-            updateThemeIcon(newTheme);
-            
-            // Add a subtle animation
-            themeToggle.style.transform = 'scale(0.9) rotate(180deg)';
-            setTimeout(() => {
-                themeToggle.style.transform = '';
-            }, 200);
-        });
-    }
-    
-    function updateThemeIcon(theme) {
-        if (themeIcon) {
-            themeIcon.textContent = theme === 'dark' ? '🌙' : '☀️';
-        }
-    }
+document.addEventListener('click', event => {
+  const trigger = event.target.closest('[data-view], [data-guide]');
+  if (trigger) showPreview(byId(trigger.dataset.view || trigger.dataset.guide));
+});
+closeButton.addEventListener('click', () => preview.close());
+preview.addEventListener('click', event => {
+  if (event.target !== preview) return;
+  const rect = preview.getBoundingClientRect();
+  if (event.clientX < rect.left || event.clientX > rect.right ||
+      event.clientY < rect.top || event.clientY > rect.bottom) preview.close();
+});
+document.addEventListener('keydown', event => {
+  if (preview.open) return;
+  if (event.key === 'Escape' && nav.classList.contains('open')) {
+    toggleMenu(false);
+    menu.focus();
+  }
+  if (event.key === '/' && !event.altKey && !event.ctrlKey && !event.metaKey &&
+      !event.target.closest('input,textarea,select,[contenteditable]')) {
+    event.preventDefault();
+    search.focus();
+    search.select();
+  }
 });
 
-// ============================================
-// SCROLL PROGRESS INDICATOR
-// ============================================
-document.addEventListener('DOMContentLoaded', function() {
-    const scrollProgress = document.getElementById('scrollProgress');
-    
-    if (scrollProgress) {
-        function updateScrollProgress() {
-            const windowHeight = window.innerHeight;
-            const documentHeight = document.documentElement.scrollHeight;
-            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-            const scrollableHeight = documentHeight - windowHeight;
-            const progress = (scrollTop / scrollableHeight) * 100;
-            
-            scrollProgress.style.width = Math.min(progress, 100) + '%';
-        }
-        
-        // Throttle scroll events for better performance
-        let ticking = false;
-        window.addEventListener('scroll', function() {
-            if (!ticking) {
-                window.requestAnimationFrame(function() {
-                    updateScrollProgress();
-                    ticking = false;
-                });
-                ticking = true;
-            }
-        });
-        
-        // Initial update
-        updateScrollProgress();
+// Animate only the elements entering the viewport. Content is visible by default.
+if ('IntersectionObserver' in window && !reducedMotion.matches) {
+  const reveal = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('revealed');
+      reveal.unobserve(entry.target);
     }
-});
+  });
+  document.querySelectorAll('.product, .guide, .split, .newsletter').forEach(element => reveal.observe(element));
+}
+if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  document.querySelectorAll('.product .amazon').forEach(link => {
+    link.addEventListener('pointermove', event => {
+      if (reducedMotion.matches) return;
+      const box = link.getBoundingClientRect();
+      link.style.setProperty('--mx', ((event.clientX - box.left) / box.width - .5) * 7 + 'px');
+      link.style.setProperty('--my', ((event.clientY - box.top) / box.height - .5) * 5 + 'px');
+    });
+    link.addEventListener('pointerleave', () => {
+      link.style.removeProperty('--mx');
+      link.style.removeProperty('--my');
+    });
+  });
+}
 
-// ============================================
-// CONSOLE MESSAGE
-// ============================================
-console.log('%c Kowshik\'s Picks ', 'background: linear-gradient(135deg, #6366f1, #8b5cf6); color: #fff; font-size: 20px; font-weight: bold; padding: 10px;');
-console.log('%c Welcome! This site is built with pure HTML, CSS, and JavaScript. ', 'color: #6366f1; font-size: 12px;');
+// Send signup requests to the existing inbox for manual enrollment.
+const contact = byId('contact-form');
+const newsletter = byId('newsletterForm');
+const publicKey = 'Zxep3rg4dFIATCWa0';
+const service = 'service_1zj6hhg';
+const template = 'template_m8q6mpb';
+
+for (const form of [contact, newsletter]) {
+  const submit = form.querySelector('[type="submit"]');
+  const status = form.querySelector('.feedback');
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (submit.disabled) return;
+    const blank = [...form.elements].find(field => field.required && !field.value.trim());
+    if (blank) {
+      blank.focus();
+      status.textContent = 'Please fill in the required fields.';
+      return;
+    }
+    submit.disabled = true;
+    form.setAttribute('aria-busy', 'true');
+    status.textContent = 'Sending…';
+    try {
+      window.emailjs.init({ publicKey });
+      if (form === contact) {
+        await window.emailjs.sendForm(service, template, form);
+        status.textContent = 'Message sent. Thanks for getting in touch!';
+      } else {
+        const address = newsletter.elements.email.value.trim();
+        await window.emailjs.send(service, template, {
+          from_name: 'Newsletter reader',
+          reply_to: address,
+          subject: 'Kowshik’s Picks newsletter signup',
+          message: 'Please subscribe ' + address + ' to the Kowshik’s Picks newsletter.'
+        });
+        status.textContent = 'Thanks! Your signup request was sent to Kowshik.';
+      }
+      form.reset();
+    } catch {
+      status.textContent = 'Couldn’t send your ' + (form === contact ? 'message' : 'signup request') + '. Please try again later.';
+    } finally {
+      submit.disabled = false;
+      form.removeAttribute('aria-busy');
+    }
+  });
+  submit.disabled = false;
+}
+
+// Use the same verdicts as Quick View. Spending limits are not seller offers.
+const canonical = document.querySelector('link[rel="canonical"]').href;
+const schema = document.createElement('script');
+schema.type = 'application/ld+json';
+schema.textContent = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Kowshik’s Picks',
+  itemListElement: products.map(({ card, id, name }, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    item: {
+      '@type': 'Product',
+      name,
+      url: canonical + '#' + id,
+      image: new URL('assets/products/' + id + '-900.webp', canonical).href,
+      description: card.querySelector('.hook').textContent,
+      review: {
+        '@type': 'Review',
+        author: { '@type': 'Person', name: 'Kowshik Mukkara' },
+        reviewBody: card.querySelector('template').content.querySelector('.verdict').textContent
+      }
+    }
+  }))
+});
+document.head.append(schema);

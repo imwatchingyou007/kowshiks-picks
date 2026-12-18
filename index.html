@@ -1,528 +1,622 @@
-<!DOCTYPE html>
-<html lang="en-IN">
+<!doctype html>
+<html lang="en-IN" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
-    <meta name="description" content="Discover the best Amazon products with honest reviews and curated recommendations by Kowshik Mukkara">
-    <title>Kowshik's Picks - Premium Amazon Product Reviews & Recommendations</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kowshik’s Picks — Tech &amp; Home Recommendations for India</title>
+  <meta name="description" content="Compare handpicked gadgets, desk accessories and home essentials on Amazon India. Find price targets, buying guides and honest trade-offs from Kowshik Mukkara.">
+  <meta name="author" content="Kowshik Mukkara">
+  <link rel="canonical" href="https://imwatchingyou007.github.io/kowshiks-picks/">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <meta property="og:site_name" content="Kowshik’s Picks">
+  <meta property="og:title" content="Kowshik’s Picks — Better picks. Less guesswork.">
+  <meta property="og:description" content="Tech and home essentials worth your money, handpicked for Indian shoppers by Kowshik Mukkara.">
+  <meta property="og:url" content="https://imwatchingyou007.github.io/kowshiks-picks/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:image" content="https://imwatchingyou007.github.io/kowshiks-picks/assets/social.jpg">
+  <meta property="og:image:alt" content="A selection of wireless headphones, a keyboard and a mouse">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kowshik’s Picks — Better picks. Less guesswork.">
+  <meta name="twitter:description" content="A personal shortlist of tech and home essentials for Indian shoppers.">
+  <meta name="twitter:image" content="https://imwatchingyou007.github.io/kowshiks-picks/assets/social.jpg">
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light';
+    } catch { /* Use the default theme when storage is unavailable. */ }
+  </script>
+  <link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" async></script>
 </head>
-<body>
-    <!-- Scroll Progress Indicator -->
-    <div class="scroll-progress" id="scrollProgress"></div>
-    
-    <!-- Theme Toggle Button -->
-    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark/light mode">
-        <span id="themeIcon">🌙</span>
-    </button>
-    
-    <!-- Animated Background Layers -->
-    <div class="background-layers">
-        <div class="bg-gradient-1"></div>
-        <div class="bg-gradient-2"></div>
-        <div class="bg-pattern"></div>
+<body id="home">
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" width="0" height="0" aria-hidden="true">
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13a9 9 0 0 1-10-10 9.2 9.2 0 1 0 10 10Z"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M5.5 5A2 2 0 0 1 7.5 3h9a2 2 0 0 1 2 2v16L12 16.8 5.5 21Z"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M10 4c1 6 2.5 7.5 8 8.5-5.5 1-7 2.5-8 8.5-1-6-2.5-7.5-8-8.5C7.5 11.5 9 10 10 4Zm8-2v6m-3-3h6m-1 11v4m-2-2h4"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-audio" viewBox="0 0 24 24"><path d="M3 16v-4a9 9 0 0 1 18 0v4"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/></symbol>
+    <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="12" rx="1.5"/><path d="M4 16 2 19a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1l-2-3"/></symbol>
+    <symbol id="i-fitness" viewBox="0 0 24 24"><path d="m7 7 10 10M3 9l6-6m6 18 6-6M1 6l5-5M18 23l5-5M6 12l6-6m0 12 6-6"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></symbol>
+    <symbol id="i-mobile" viewBox="0 0 24 24"><rect x="6" y="2" height="20" width="12" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+    <symbol id="i-game" viewBox="0 0 24 24"><path d="M8 6h8q4 0 5 6l1 5c0 3-3 4-5 1l-2-2H9l-2 2c-2 3-5 2-5-1l1-5q1-6 5-6Z"/><path d="M6 11h4m-2-2v4m7-1h.1m2.8-2h.1"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2 3 6.5 7 1-5 5 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5-5 7-1Z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.1"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5Z"/><path d="m8.5 11.5 2.5 2.4 4.5-5"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12S5.5 5 12 5s10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-crown" viewBox="0 0 24 24"><path d="m3 6 5 5 4-8 4 8 5-5-2 11H5Zm3 15h12"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 3h9l10 10-9 9L3 12Z"/><circle cx="8" cy="8" r="1"/></symbol>
+    <symbol id="i-sort" viewBox="0 0 24 24"><path d="M7 4v16l-4-4m14 4V4l4 4"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6q-4-3-10-2v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15"/></symbol>
+  </svg>
+  <a class="skip" href="#top-picks">Skip to products</a>
+  <header class="header">
+    <div class="wrap bar">
+      <a class="brand" href="#home" aria-label="Kowshik’s Picks home"><img src="assets/mark.svg" alt="" width="38" height="36"><span>Kowshik’s <b>Picks</b></span></a>
+      <nav id="nav" aria-label="Main navigation">
+        <a href="#home" aria-current="location">Home</a>
+        <a href="#top-picks">Top Picks</a>
+        <a href="#blog">Buying Guides</a>
+        <a href="#about">How We Pick</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="actions">
+        <button id="themeToggle" class="icon-button" aria-label="Switch to light mode"><svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+        <button id="saved" aria-pressed="false"><svg class="icon icon-save" aria-hidden="true"><use href="#i-save"/></svg><span>Saved</span> <span id="saved-count">0</span></button>
+        <button class="icon-button" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="icon icon-menu" aria-hidden="true"><use href="#i-menu"/></svg><svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
     </div>
+  </header>
 
-    <!-- Sticky Header / Navbar -->
-    <header class="header" id="header">
-        <nav class="navbar container">
-            <div class="nav-brand">
-                <a href="#home" class="logo logo-handwritten">Kowshik's Picks</a>
+  <main>
+    <section class="hero" aria-labelledby="intro">
+      <div class="wrap hero-wrap">
+        <div class="intro">
+          <p class="byline"><svg class="icon icon-spark" aria-hidden="true"><use href="#i-spark"/></svg> Curated by Kowshik Mukkara</p>
+          <h1 id="intro">Better picks.<br><span>Less guesswork.</span></h1>
+          <p class="summary">Honest recommendations for tech and home essentials worth your money on Amazon India.</p>
+          <form role="search" id="finder">
+            <div class="search">
+              <svg class="icon icon-search" aria-hidden="true"><use href="#i-search"/></svg>
+              <input type="search" id="search" placeholder="Search products, categories..." aria-label="Search products, tags and categories" autocomplete="off" aria-controls="results" aria-keyshortcuts="/">
+              <kbd aria-hidden="true">/</kbd>
+              <button type="button" id="clear-search" class="icon-button" aria-label="Clear search" hidden><svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg></button>
             </div>
-            <div class="nav-menu" id="navMenu">
-                <ul class="nav-list">
-                    <li><a href="#home" class="nav-link">Home</a></li>
-                    <li><a href="#categories" class="nav-link">Categories</a></li>
-                    <li><a href="#top-picks" class="nav-link">Top Picks</a></li>
-                    <li><a href="#blog" class="nav-link">Blog</a></li>
-                    <li><a href="#about" class="nav-link">About</a></li>
-                    <li><a href="#contact" class="nav-link">Contact</a></li>
-                </ul>
-            </div>
-            <div class="nav-name">
-                <span class="name-badge">kowshik mukkara</span>
-            </div>
-            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
-                <span></span>
-                <span></span>
-                <span></span>
+            <button type="submit" class="primary" id="explore"><span>Explore Top Picks</span><svg class="icon icon-down" aria-hidden="true"><use href="#i-down"/></svg></button>
+          </form>
+          <p class="disclosure"><svg class="icon icon-info" aria-hidden="true"><use href="#i-info"/></svg> As an Amazon Associate, I earn from qualifying purchases.</p>
+        </div>
+        <div class="showcase">
+          <img class="night" src="assets/hero-night-1536.webp" srcset="assets/hero-night-768.webp 768w, assets/hero-night-1536.webp 1536w" sizes="(max-width: 760px) 100vw, 55vw" alt="Sony headphones, a Portronics mouse and an EvoFox keyboard" width="1536" height="1024" fetchpriority="high">
+          <img class="day" src="assets/hero-day-1536.webp" srcset="assets/hero-day-768.webp 768w, assets/hero-day-1536.webp 1536w" sizes="(max-width: 760px) 100vw, 55vw" width="1536" height="1024" alt="" fetchpriority="low">
+          <button class="spot sony" data-view="sony" aria-label="Quick view Sony WH-CH720N Headphones" aria-haspopup="dialog"><svg class="icon icon-plus" aria-hidden="true"><use href="#i-plus"/></svg><span>Sony WH-CH720N Headphones</span></button>
+          <button class="spot ronin" data-view="ronin" aria-label="Quick view EvoFox Ronin Keyboard" aria-haspopup="dialog"><svg class="icon icon-plus" aria-hidden="true"><use href="#i-plus"/></svg><span>EvoFox Ronin Keyboard</span></button>
+          <button class="spot toad" data-view="toad" aria-label="Quick view Portronics Toad One Mouse" aria-haspopup="dialog"><svg class="icon icon-plus" aria-hidden="true"><use href="#i-plus"/></svg><span>Portronics Toad One Mouse</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="top-picks" class="wrap catalog" aria-labelledby="catalog-title" tabindex="-1">
+      <div class="section-top">
+        <div class="section-name">
+          <h2 id="catalog-title">Top Picks</h2>
+          <output id="count" for="search">10 products</output>
+        </div>
+        <label class="sort"><svg class="icon icon-sort" aria-hidden="true"><use href="#i-sort"/></svg><span>Sort by</span>
+          <select id="sort" aria-label="Sort by">
+            <option value="featured">Featured</option>
+            <option value="rating">Top Rated</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+          </select><svg class="icon icon-chevron" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </label>
+      </div>
+      <div class="filters" id="categories" role="group" aria-label="Filter by category">
+        <button aria-pressed="true" data-filter=""><svg class="icon icon-grid" aria-hidden="true"><use href="#i-grid"/></svg>All Picks</button>
+        <button aria-pressed="false" data-filter="Earbuds"><svg class="icon icon-audio" aria-hidden="true"><use href="#i-audio"/></svg>Earbuds</button>
+        <button aria-pressed="false" data-filter="Laptops"><svg class="icon icon-laptop" aria-hidden="true"><use href="#i-laptop"/></svg>Laptops</button>
+        <button aria-pressed="false" data-filter="Fitness"><svg class="icon icon-fitness" aria-hidden="true"><use href="#i-fitness"/></svg>Fitness</button>
+        <button aria-pressed="false" data-filter="Home Essentials"><svg class="icon icon-home" aria-hidden="true"><use href="#i-home"/></svg>Home Essentials</button>
+        <button aria-pressed="false" data-filter="Mobile Accessories"><svg class="icon icon-mobile" aria-hidden="true"><use href="#i-mobile"/></svg>Mobile Accessories</button>
+        <button aria-pressed="false" data-filter="Gaming Gear"><svg class="icon icon-game" aria-hidden="true"><use href="#i-game"/></svg>Gaming Gear</button>
+      </div>
+      <div class="active-query" hidden>
+        <span></span>
+        <button class="plain" data-reset>Clear filters <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+      <div id="results" class="products">
+        <article class="product" id="sony" aria-labelledby="sony-title"
+                 data-categories="Earbuds" data-tags="premium audio wireless earbuds alternative over ear headphones bluetooth music noise cancellation anc travel calls">
+          <div class="photo">
+            <button class="view" data-view="sony" aria-label="Quick view Sony WH-CH720N Headphones" aria-haspopup="dialog">
+              <img src="assets/products/sony-420.webp" srcset="assets/products/sony-420.webp 420w, assets/products/sony-900.webp 900w"
+                   sizes="(max-width: 580px) 85vw, (max-width: 920px) 42vw, 25vw" width="420" height="420" alt="Sony WH-CH720N Headphones" loading="lazy">
+              <span><svg class="icon icon-eye" aria-hidden="true"><use href="#i-eye"/></svg> Quick View</span>
             </button>
-        </nav>
-    </header>
-
-    <!-- Hero Section -->
-    <section class="hero" id="home">
-        <div class="hero-background-effects">
-            <div class="hero-glow-1"></div>
-            <div class="hero-glow-2"></div>
-            <div class="hero-glow-3"></div>
-        </div>
-        <div class="container hero-content">
-            <div class="hero-text">
-                <h1 class="hero-headline">Discover the Best Products</h1>
-                <p class="hero-subheadline">Curated Amazon product recommendations, honest reviews, and buying guides to help you make the perfect choice.</p>
-                <div class="hero-buttons">
-                    <a href="#top-picks" class="btn btn-primary">View Today's Top Picks</a>
-                    <a href="#categories" class="btn btn-secondary">Browse All Categories</a>
-                </div>
-                <div class="hero-disclosure">
-                    <p class="disclosure-text">As an Amazon Associate, I earn from qualifying purchases.</p>
-                </div>
+            <span class="badge"><svg class="icon icon-crown" aria-hidden="true"><use href="#i-crown"/></svg>Top Choice</span>
+            <button class="save icon-button" aria-label="Save Sony WH-CH720N Headphones" aria-pressed="false"><svg class="icon icon-save" aria-hidden="true"><use href="#i-save"/></svg></button>
+          </div>
+          <div class="details">
+            <div class="meta">
+              <span class="category">Over-ear headphones</span>
+              <span class="rating" aria-label="Rating 4.2 out of 5"><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg>4.2</span>
             </div>
-        </div>
+            <h3 id="sony-title">Sony WH-CH720N</h3>
+            <p class="hook">Quieter train rides and calls.</p>
+            <p class="strength"><svg class="icon icon-check" aria-hidden="true"><use href="#i-check"/></svg>Lightweight at 192 g</p>
+            <p class="price">Buy under <data value="8500">₹8,500</data></p>
+            <a class="amazon" href="https://amzn.to/48NfzES" target="_blank" rel="sponsored noopener noreferrer"
+               aria-label="Buy Sony WH-CH720N Headphones on Amazon (opens in a new tab)">Buy on Amazon <svg class="icon icon-external" aria-hidden="true"><use href="#i-external"/></svg></a>
+          </div>
+          <template>
+            <h3>Kowshik’s verdict</h3>
+            <p class="verdict">If earbuds get uncomfortable on long journeys, these over-ear headphones are my pick. The low weight matters as much as the noise cancellation, especially if you keep them on for calls after you arrive.</p>
+            <h3>Pros</h3>
+            <ul><li>Lightweight at 192 g</li><li>Pair a laptop and phone at the same time.</li></ul>
+            <h3>Cons</h3>
+            <ul><li>The full-size headband takes more bag space than a case of earbuds.</li></ul>
+            <h3>Key specs</h3>
+            <ul class="specs"><li>Over-ear fit</li><li>Active noise cancellation</li><li>Bluetooth multipoint</li></ul>
+            <p class="small">“Buy under” is my target price. Check Amazon for the current price and availability. <a href="https://pricehistory.app/p/sony-wh-ch720n-wireless-over-ear-active-8SnzAo2h" target="_blank" rel="noopener noreferrer">Rating source <svg class="icon icon-external" aria-hidden="true"><use href="#i-external"/></svg></a></p>
+          </template>
+        </article>
+
+        <article class="product" id="ronin" aria-labelledby="ronin-title"
+                 data-categories="Gaming Gear|Laptops" data-tags="wireless mechanical gaming keyboard RGB laptop desk work typing bluetooth red switches">
+          <div class="photo">
+            <button class="view" data-view="ronin" aria-label="Quick view EvoFox Ronin Keyboard" aria-haspopup="dialog">
+              <img src="assets/products/ronin-420.webp" srcset="assets/products/ronin-420.webp 420w, assets/products/ronin-900.webp 900w"
+                   sizes="(max-width: 580px) 85vw, (max-width: 920px) 42vw, 25vw" width="420" height="420" alt="EvoFox Ronin Keyboard" loading="lazy">
+              <span><svg class="icon icon-eye" aria-hidden="true"><use href="#i-eye"/></svg> Quick View</span>
+            </button>
+            <span class="badge"><svg class="icon icon-game" aria-hidden="true"><use href="#i-game"/></svg>Best for Gaming</span>
+            <button class="save icon-button" aria-label="Save EvoFox Ronin Keyboard" aria-pressed="false"><svg class="icon icon-save" aria-hidden="true"><use href="#i-save"/></svg></button>
+          </div>
+          <div class="details">
+            <div class="meta">
+              <span class="category">Gaming Gear</span>
+              <span class="rating" aria-label="Rating 4.4 out of 5"><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg>4.4</span>
+            </div>
+            <h3 id="ronin-title">EvoFox Ronin Keyboard</h3>
+            <p class="hook">More room for your mouse.</p>
+            <p class="strength"><svg class="icon icon-check" aria-hidden="true"><use href="#i-check"/></svg>Three connection modes</p>
+            <p class="price">Buy under <data value="3800">₹3,800</data></p>
+            <a class="amazon" href="https://amzn.to/48fsCPk" target="_blank" rel="sponsored noopener noreferrer"
+               aria-label="Buy EvoFox Ronin Keyboard on Amazon (opens in a new tab)">Buy on Amazon <svg class="icon icon-external" aria-hidden="true"><use href="#i-external"/></svg></a>
+          </div>
+          <template>
+            <h3>Kowshik’s verdict</h3>
+            <p class="verdict">I’d choose the Ronin for a desk that doubles as a gaming setup. The compact layout keeps the arrow and function keys, and the USB receiver is handy when Bluetooth slots are already in use.</p>
+            <h3>Pros</h3>
+            <ul><li>Three connection modes</li><li>Linear red switches have a smooth key press.</li></ul>
+            <h3>Cons</h3>
+            <ul><li>The compact layout leaves out the number pad.</li></ul>
+            <h3>Key specs</h3>
+            <ul class="specs"><li>75% layout</li><li>Red mechanical switches</li><li>USB, Bluetooth and 2.4 GHz</li></ul>
+            <p class="small">“Buy under” is my target price. Check Amazon for the current price and availability. <a href="https://pricehistory.app/p/evofox-ronin-mechanical-keyboard-bt-2-Wgyq9DIm" target="_blank" rel="noopener noreferrer">Rating source <svg class="icon icon-external" aria-hidden="true"><use href="#i-external"/></svg></a></p>
+          </template>
+        </article>
+
+        <article class="product" id="toad" aria-labelledby="toad-title"
+                 data-categories="Laptops|Gaming Gear|Mobile Accessories" data-tags="wireless mouse bluetooth rgb rechargeable budget travel tablet mobile work desk">
+          <div class="photo">
+            <button class="view" data-view="toad" aria-label="Quick view Portronics Toad One Mouse" aria-haspopup="dialog">
+              <img src="assets/products/toad-420.webp" srcset="assets/products/toad-420.webp 420w, assets/products/toad-900.webp 900w"
+                   sizes="(max-width: 580px) 85vw, (max-width: 920px) 42vw, 25vw" width="420" height="420" alt="Portronics Toad One Mouse" loading="lazy">
+              <span><svg class="icon icon-eye" aria-hidden="true"><use href="#i-eye"/></svg> Quick View</span>
+            </button>
+            <span class="badge"><svg class="icon icon-tag" aria-hidden="true"><use href="#i-tag"/></svg>Budget Pick</span>
+            <button class="save icon-button" aria-label="Save Portronics Toad One Mouse" aria-pressed="false"><svg class="icon icon-save" aria-hidden="true"><use href="#i-save"/></svg></button>
+          </div>
+          <div class="details">
+            <div class="meta">
+              <span class="category">Laptops</span>
+              <span class="rating" aria-label="Rating 4.3 out of 5"><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg>4.3</span>
+            </div>
+            <h3 id="toad-title">Portronics Toad One Mouse</h3>
+            <p class="hook">Switch devices at your desk.</p>
+            <p class="strength"><svg class="icon icon-check" aria-hidden="true"><use href="#i-check"/></svg>Rechargeable battery</p>
+            <p class="price">Buy under <data value="600">₹600</data></p>
+            <a class="amazon" href="https://amzn.to/3Y4oF9Z" target="_blank" rel="sponsored noopener noreferrer"
+               aria-label="Buy Portronics Toad One Mouse on Amazon (opens in a new tab)">Buy on Amazon <svg class="icon icon-external" aria-hidden="true"><use href="#i-external"/></svg></a>
+          </div>
+          <template>
+            <h3>Kowshik’s verdict</h3>
+            <p class="verdict">I like this one for switching between a work laptop and personal devices. It has a receiver for older computers and Bluetooth for tablets, so there’s less to carry between desks.</p>
+            <h3>Pros</h3>
+            <ul><li>Rechargeable battery</li><li>Connect up to three devices.</li></ul>
+            <h3>Cons</h3>
+            <ul><li>The extra buttons and RGB lighting are more than a basic travel mouse needs.</li></ul>
+            <h3>Key specs</h3>
+            <ul class="specs"><li>6 buttons</li><li>Bluetooth and 2.4 GHz</li><li>RGB lighting</li></ul>
+            <p class="small">“Buy under” is my target price. Check Amazon for the current price and availability. <a href="https://pricehistory.app/p/portronics-toad-one-bluetooth-mouse-2-4-z31rxm2h" target="_blank" rel="noopener noreferrer">Rating source <svg class="icon icon-external" aria-hidden="true"><use href="#i-external"/></svg></a></p>
+          </template>
+        </article>
+
+        <article class="product" id="fire" aria-labelledby="fire-title"
+                 data-categories="Home Essentials|Fitness" data-tags="streaming alexa smart television tv workout videos yoga home fitness hdmi remote">
+          <div class="photo">
+            <button class="view" data-view="fire" aria-label="Quick view Amazon Fire TV Stick HD" aria-haspopup="dialog">
+              <img src="assets/products/fire-420.webp" srcset="assets/products/fire-420.webp 420w, assets/products/fire-900.webp 900w"
+                   sizes="(max-width: 580px) 85vw, (max-width: 920px) 42vw, 25vw" width="420" height="420" alt="Amazon Fire TV Stick HD" loading="lazy">
+              <span><svg class="icon icon-eye" aria-hidden="true"><use href="#i-eye"/></svg> Quick View</span>
+            </button>
+            <span class="badge"><svg class="icon icon-spark" aria-hidden="true"><use href="#i-spark"/></svg>Smart Upgrade</span>
+            <button class="save icon-button" aria-label="Save Amazon Fire TV Stick HD" aria-pressed="false"><svg class="icon icon-save" aria-hidden="true"><use href="#i-save"/></svg></button>
+          </div>
+          <div class="details">
+            <div class="meta">
+              <span class="category">Home Essentials</span>
+              <span class="rating" aria-label="Rating 4.3 out of 5"><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg>4.3</span>
+            </div>
+            <h3 id="fire-title">Amazon Fire TV Stick HD</h3>
+            <p class="hook">Stream on an older HDTV.</p>
+            <p class="strength"><svg class="icon icon-check" aria-hidden="true"><use href="#i-check"/></svg>Voice search with Alexa</p>
+            <p class="price">Buy under <data value="3000">₹3,000</data></p>
+            <a class="amazon" href="https://amzn.to/49Oc426" target="_blank" rel="sponsored noopener noreferrer"
+               aria-label="Buy Amazon Fire TV Stick HD on Amazon (opens in a new tab)">Buy on Amazon <svg class="icon icon-external" aria-hidden="true"><use href="#i-external"/></svg></a>
+          </div>
+          <template>
+            <h3>Kowshik’s verdict</h3>
+            <p class="verdict">I’d use this to put streaming apps or follow-along fitness classes on an older TV with HDMI. It makes the most sense for a Full HD screen, especially during a sale.</p>
+            <h3>Pros</h3>
+            <ul><li>Voice search with Alexa</li><li>The remote includes TV power and volume controls for compatible sets.</li></ul>
+            <h3>Cons</h3>
+            <ul><li>Streaming tops out at Full HD. Some services need their own subscriptions.</li></ul>
+            <h3>Key specs</h3>
+            <ul class="specs"><li>1080p Full HD</li><li>HDMI connection</li><li>Alexa Voice Remote</li></ul>
+            <p class="small">“Buy under” is my target price. Check Amazon for the current price and availability. <a href="https://pricehistory.app/p/amazon-fire-tv-stick-hd-alexa-voice-ld0joCIm" target="_blank" rel="noopener noreferrer">Rating source <svg class="icon icon-external" aria-hidden="true"><use href="#i-external"/></svg></a></p>
+          </template>
+        </article>
+
+        <article class="product" id="stand" aria-labelledby="stand-title"
+                 data-categories="Laptops" data-tags="monitor arm stand laptop desk home office tray space ergonomic display">
+          <div class="photo">
+            <button class="view" data-view="stand" aria-label="Quick view Lions Head Monitor Stand" aria-haspopup="dialog">
+              <img src="assets/products/stand-420.webp" srcset="assets/products/stand-420.webp 420w, assets/products/stand-900.webp 900w"
+                   sizes="(max-width: 580px) 85vw, (max-width: 920px) 42vw, 25vw" width="420" height="420" alt="Lions Head Monitor Stand" loading="lazy">
+              <span><svg class="icon icon-eye" aria-hidden="true"><use href="#i-eye"/></svg> Quick View</span>
+            </button>
+            <span class="badge"><svg class="icon icon-laptop" aria-hidden="true"><use href="#i-laptop"/></svg>Desk Essential</span>
+            <button class="save icon-button" aria-label="Save Lions Head Monitor Stand" aria-pressed="false"><svg class="icon icon-save" aria-hidden="true"><use href="#i-save"/></svg></button>
+          </div>
+          <div class="details">
+            <div class="meta">
+              <span class="category">Laptops</span>
+              <span class="rating" aria-label="Rating 4.5 out of 5"><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg>4.5</span>
+            </div>
+            <h3 id="stand-title">Lions Head Monitor Stand</h3>
+            <p class="hook">Frees up a crowded desk.</p>
+            <p class="strength"><svg class="icon icon-check" aria-hidden="true"><use href="#i-check"/></svg>Integrated laptop tray</p>
+            <p class="price">Buy under <data value="2500">₹2,500</data></p>
+            <a class="amazon" href="https://amzn.to/4oq44rC" target="_blank" rel="sponsored noopener noreferrer"
+               aria-label="Buy Lions Head Monitor Stand on Amazon (opens in a new tab)">Buy on Amazon <svg class="icon icon-external" aria-hidden="true"><use href="#i-external"/></svg></a>
+          </div>
+          <template>
+            <h3>Kowshik’s verdict</h3>
+            <p class="verdict">I’d start here when a monitor base and open laptop crowd out the keyboard. A single pole frees up desk space. Check the desk edge and the mounting holes on the back of your display first.</p>
+            <h3>Pros</h3>
+            <ul><li>Integrated laptop tray</li><li>Adjustable tilt helps line up both displays.</li></ul>
+            <h3>Cons</h3>
+            <ul><li>The pole and tray need assembly and a compatible desk.</li></ul>
+            <h3>Key specs</h3>
+            <ul class="specs"><li>22–32 inch monitors</li><li>8 kg monitor limit</li><li>Pole mount</li></ul>
+            <p class="small">“Buy under” is my target price. Check Amazon for the current price and availability. <a href="https://lionshead.co.in/lions-head-monitor-stand-with-laptop-tray-basic-pole-stand-mount-22-in-to-32inch-monitor-stand/" target="_blank" rel="noopener noreferrer">Rating source <svg class="icon icon-external" aria-hidden="true"><use href="#i-external"/></svg></a></p>
+          </template>
+        </article>
+
+        <article class="product" id="adnis" aria-labelledby="adnis-title"
+                 data-categories="Home Essentials" data-tags="heater heat fan heating thermostat room winter havells home">
+          <div class="photo">
+            <button class="view" data-view="adnis" aria-label="Quick view Havells Adnis Room Heater" aria-haspopup="dialog">
+              <img src="assets/products/adnis-420.webp" srcset="assets/products/adnis-420.webp 420w, assets/products/adnis-900.webp 900w"
+                   sizes="(max-width: 580px) 85vw, (max-width: 920px) 42vw, 25vw" width="420" height="420" alt="Havells Adnis Room Heater" loading="lazy">
+              <span><svg class="icon icon-eye" aria-hidden="true"><use href="#i-eye"/></svg> Quick View</span>
+            </button>
+            <span class="badge"><svg class="icon icon-home" aria-hidden="true"><use href="#i-home"/></svg>Winter Pick</span>
+            <button class="save icon-button" aria-label="Save Havells Adnis Room Heater" aria-pressed="false"><svg class="icon icon-save" aria-hidden="true"><use href="#i-save"/></svg></button>
+          </div>
+          <div class="details">
+            <div class="meta">
+              <span class="category">Home Essentials</span>
+              <span class="rating" aria-label="Rating 4.1 out of 5"><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg>4.1</span>
+            </div>
+            <h3 id="adnis-title">Havells Adnis Room Heater</h3>
+            <p class="hook">Two dials for quick changes.</p>
+            <p class="strength"><svg class="icon icon-check" aria-hidden="true"><use href="#i-check"/></svg>Adjustable thermostat</p>
+            <p class="price">Buy under <data value="1800">₹1,800</data></p>
+            <a class="amazon" href="https://amzn.to/4rqYQyB" target="_blank" rel="sponsored noopener noreferrer"
+               aria-label="Buy Havells Adnis Room Heater on Amazon (opens in a new tab)">Buy on Amazon <svg class="icon icon-external" aria-hidden="true"><use href="#i-external"/></svg></a>
+          </div>
+          <template>
+            <h3>Kowshik’s verdict</h3>
+            <p class="verdict">I like the two physical dials for a room where you want to change the warmth without reaching for a phone or remote. It’s worth checking how much fan noise you’re comfortable with first.</p>
+            <h3>Pros</h3>
+            <ul><li>Adjustable thermostat</li><li>Two power settings give a choice of heat output.</li></ul>
+            <h3>Cons</h3>
+            <ul><li>A fan heater makes more background noise than a passive radiator.</li></ul>
+            <h3>Key specs</h3>
+            <ul class="specs"><li>900 W and 1,800 W</li><li>Fan mode</li><li>Overheat protection</li></ul>
+            <p class="small">“Buy under” is my target price. Check Amazon for the current price and availability. <a href="https://pricehistory.app/p/havells-adnis-room-heater-dual-heat-setting-TS0thFIm" target="_blank" rel="noopener noreferrer">Rating source <svg class="icon icon-external" aria-hidden="true"><use href="#i-external"/></svg></a></p>
+          </template>
+        </article>
+
+        <article class="product" id="trio" aria-labelledby="trio-title"
+                 data-categories="Mobile Accessories" data-tags="charging pad magnetic wireless charger dock apple iphone watch airpods magsafe qi2">
+          <div class="photo">
+            <button class="view" data-view="trio" aria-label="Quick view Ambrane AerosynQ Trio 2" aria-haspopup="dialog">
+              <img src="assets/products/trio-420.webp" srcset="assets/products/trio-420.webp 420w, assets/products/trio-900.webp 900w"
+                   sizes="(max-width: 580px) 85vw, (max-width: 920px) 42vw, 25vw" width="420" height="420" alt="Ambrane AerosynQ Trio 2" loading="lazy">
+              <span><svg class="icon icon-eye" aria-hidden="true"><use href="#i-eye"/></svg> Quick View</span>
+            </button>
+            <span class="badge"><svg class="icon icon-mobile" aria-hidden="true"><use href="#i-mobile"/></svg>Travel Pick</span>
+            <button class="save icon-button" aria-label="Save Ambrane AerosynQ Trio 2" aria-pressed="false"><svg class="icon icon-save" aria-hidden="true"><use href="#i-save"/></svg></button>
+          </div>
+          <div class="details">
+            <div class="meta">
+              <span class="category">Mobile Accessories</span>
+              <span class="rating" aria-label="Rating 4.2 out of 5"><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg>4.2</span>
+            </div>
+            <h3 id="trio-title">Ambrane AerosynQ Trio 2</h3>
+            <p class="hook">Charge three devices at once.</p>
+            <p class="strength"><svg class="icon icon-check" aria-hidden="true"><use href="#i-check"/></svg>Foldable 3-in-1 design</p>
+            <p class="price">Buy under <data value="2700">₹2,700</data></p>
+            <a class="amazon" href="https://amzn.to/3KcGO2m" target="_blank" rel="sponsored noopener noreferrer"
+               aria-label="Buy Ambrane AerosynQ Trio 2 on Amazon (opens in a new tab)">Buy on Amazon <svg class="icon icon-external" aria-hidden="true"><use href="#i-external"/></svg></a>
+          </div>
+          <template>
+            <h3>Kowshik’s verdict</h3>
+            <p class="verdict">This is the charger I’d shortlist if you travel with an iPhone, AirPods and an Apple Watch. It keeps them together on a small bedside table. Check your exact phone and earbud case for wireless charging compatibility.</p>
+            <h3>Pros</h3>
+            <ul><li>Foldable 3-in-1 design</li><li>A magnetic stand keeps a compatible phone in view.</li></ul>
+            <h3>Cons</h3>
+            <ul><li>A dedicated charging pad costs less if you only need to charge a phone.</li></ul>
+            <h3>Key specs</h3>
+            <ul class="specs"><li>Qi2 charging</li><li>Watch charging point</li><li>Foldable stand</li></ul>
+            <p class="small">“Buy under” is my target price. Check Amazon for the current price and availability. <a href="https://pricehistory.app/p/ambrane-qi2-magsafe-wireless-1-charger-iphone-aOWOHomb" target="_blank" rel="noopener noreferrer">Rating source <svg class="icon icon-external" aria-hidden="true"><use href="#i-external"/></svg></a></p>
+          </template>
+        </article>
+
+        <article class="product" id="filters" aria-labelledby="filters-title"
+                 data-categories="Mobile Accessories" data-tags="DJI Osmo Pocket 3 ND CPL lens filter set camera travel video creator">
+          <div class="photo">
+            <button class="view" data-view="filters" aria-label="Quick view STARTRC Pocket 3 Filter Set" aria-haspopup="dialog">
+              <img src="assets/products/filters-420.webp" srcset="assets/products/filters-420.webp 420w, assets/products/filters-900.webp 900w"
+                   sizes="(max-width: 580px) 85vw, (max-width: 920px) 42vw, 25vw" width="420" height="420" alt="STARTRC Pocket 3 Filter Set" loading="lazy">
+              <span><svg class="icon icon-eye" aria-hidden="true"><use href="#i-eye"/></svg> Quick View</span>
+            </button>
+            <span class="badge"><svg class="icon icon-spark" aria-hidden="true"><use href="#i-spark"/></svg>Creator Pick</span>
+            <button class="save icon-button" aria-label="Save STARTRC Pocket 3 Filter Set" aria-pressed="false"><svg class="icon icon-save" aria-hidden="true"><use href="#i-save"/></svg></button>
+          </div>
+          <div class="details">
+            <div class="meta">
+              <span class="category">Mobile Accessories</span>
+              <span class="rating" aria-label="Rating 4.6 out of 5"><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg>4.6</span>
+            </div>
+            <h3 id="filters-title">STARTRC Pocket 3 Filter Set</h3>
+            <p class="hook">Tames glare in outdoor shots.</p>
+            <p class="strength"><svg class="icon icon-check" aria-hidden="true"><use href="#i-check"/></svg>Quick magnetic attachment</p>
+            <p class="price">Buy under <data value="3000">₹3,000</data></p>
+            <a class="amazon" href="https://amzn.to/4p19biX" target="_blank" rel="sponsored noopener noreferrer"
+               aria-label="Buy STARTRC Pocket 3 Filter Set on Amazon (opens in a new tab)">Buy on Amazon <svg class="icon icon-external" aria-hidden="true"><use href="#i-external"/></svg></a>
+          </div>
+          <template>
+            <h3>Kowshik’s verdict</h3>
+            <p class="verdict">I’d carry this set for filming outdoors on the DJI Osmo Pocket 3. The ND filters give you more control over shutter speed in bright light, while the polariser can tame reflections on water or glass.</p>
+            <h3>Pros</h3>
+            <ul><li>Quick magnetic attachment</li><li>Several strengths cover changing light.</li></ul>
+            <h3>Cons</h3>
+            <ul><li>A specialised fit for the Pocket 3 limits reuse with other cameras.</li></ul>
+            <h3>Key specs</h3>
+            <ul class="specs"><li>6 filters</li><li>ND and CPL</li><li>DJI Osmo Pocket 3</li></ul>
+            <p class="small">“Buy under” is my target price. Check Amazon for the current price and availability. <a href="https://www.desertcart.com.om/ar/products/577640626-startrc-magnetic-cpl-and-nd-filters-set-for-dji-osmo" target="_blank" rel="noopener noreferrer">Rating source <svg class="icon icon-external" aria-hidden="true"><use href="#i-external"/></svg></a></p>
+          </template>
+        </article>
+
+        <article class="product" id="tawa" aria-labelledby="tawa-title"
+                 data-categories="Home Essentials" data-tags="home kitchen cooking cast iron dosa tawa pan paratha roti uttapam">
+          <div class="photo">
+            <button class="view" data-view="tawa" aria-label="Quick view Prestige Cast Iron Dosa Tawa" aria-haspopup="dialog">
+              <img src="assets/products/tawa-420.webp" srcset="assets/products/tawa-420.webp 420w, assets/products/tawa-900.webp 900w"
+                   sizes="(max-width: 580px) 85vw, (max-width: 920px) 42vw, 25vw" width="420" height="420" alt="Prestige Cast Iron Dosa Tawa" loading="lazy">
+              <span><svg class="icon icon-eye" aria-hidden="true"><use href="#i-eye"/></svg> Quick View</span>
+            </button>
+            <span class="badge"><svg class="icon icon-home" aria-hidden="true"><use href="#i-home"/></svg>Kitchen Pick</span>
+            <button class="save icon-button" aria-label="Save Prestige Cast Iron Dosa Tawa" aria-pressed="false"><svg class="icon icon-save" aria-hidden="true"><use href="#i-save"/></svg></button>
+          </div>
+          <div class="details">
+            <div class="meta">
+              <span class="category">Home Essentials</span>
+              <span class="rating" aria-label="Rating 3.9 out of 5"><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg>3.9</span>
+            </div>
+            <h3 id="tawa-title">Prestige Cast Iron Dosa Tawa</h3>
+            <p class="hook">Steady heat between dosas.</p>
+            <p class="strength"><svg class="icon icon-check" aria-hidden="true"><use href="#i-check"/></svg>Excellent heat retention</p>
+            <p class="price">Buy under <data value="1500">₹1,500</data></p>
+            <a class="amazon" href="https://amzn.to/4pOpfol" target="_blank" rel="sponsored noopener noreferrer"
+               aria-label="Buy Prestige Cast Iron Dosa Tawa on Amazon (opens in a new tab)">Buy on Amazon <svg class="icon icon-external" aria-hidden="true"><use href="#i-external"/></svg></a>
+          </div>
+          <template>
+            <h3>Kowshik’s verdict</h3>
+            <p class="verdict">I’d go with this 30 cm pan for family breakfasts. Cast iron holds heat from one dosa to the next, and the broad surface gives you space to spread the batter thinly.</p>
+            <h3>Pros</h3>
+            <ul><li>Excellent heat retention</li><li>The wide flat surface also works for parathas.</li></ul>
+            <h3>Cons</h3>
+            <ul><li>Cast iron is heavy and needs drying and oiling after washing.</li></ul>
+            <h3>Key specs</h3>
+            <ul class="specs"><li>30 cm diameter</li><li>Cast iron</li><li>Two side grips</li></ul>
+            <p class="small">“Buy under” is my target price. Check Amazon for the current price and availability. <a href="https://pricehistory.app/p/prestige-30-cm-cast-iron-dosa-tawa-6sSJfice" target="_blank" rel="noopener noreferrer">Rating source <svg class="icon icon-external" aria-hidden="true"><use href="#i-external"/></svg></a></p>
+          </template>
+        </article>
+
+        <article class="product" id="serum" aria-labelledby="serum-title"
+                 data-categories="Home Essentials" data-tags="bontress bonstress pro hair growth serum scalp personal care home essentials">
+          <div class="photo">
+            <button class="view" data-view="serum" aria-label="Quick view Bontress PRO+ Scalp Serum" aria-haspopup="dialog">
+              <img src="assets/products/serum-420.webp" srcset="assets/products/serum-420.webp 420w, assets/products/serum-900.webp 900w"
+                   sizes="(max-width: 580px) 85vw, (max-width: 920px) 42vw, 25vw" width="420" height="420" alt="Bontress PRO+ Scalp Serum" loading="lazy">
+              <span><svg class="icon icon-eye" aria-hidden="true"><use href="#i-eye"/></svg> Quick View</span>
+            </button>
+            <span class="badge"><svg class="icon icon-tag" aria-hidden="true"><use href="#i-tag"/></svg>Personal Care</span>
+            <button class="save icon-button" aria-label="Save Bontress PRO+ Scalp Serum" aria-pressed="false"><svg class="icon icon-save" aria-hidden="true"><use href="#i-save"/></svg></button>
+          </div>
+          <div class="details">
+            <div class="meta">
+              <span class="category">Personal Care</span>
+              <span class="rating" aria-label="Rating 4.0 out of 5"><svg class="icon icon-star" aria-hidden="true"><use href="#i-star"/></svg>4.0</span>
+            </div>
+            <h3 id="serum-title">Bontress PRO+ Scalp Serum</h3>
+            <p class="hook">Easy to portion with a pump.</p>
+            <p class="strength"><svg class="icon icon-check" aria-hidden="true"><use href="#i-check"/></svg>Clearly listed ingredients</p>
+            <p class="price">Buy under <data value="1250">₹1,250</data></p>
+            <a class="amazon" href="https://amzn.to/3YacJDC" target="_blank" rel="sponsored noopener noreferrer"
+               aria-label="Buy Bontress PRO+ Scalp Serum on Amazon (opens in a new tab)">Buy on Amazon <svg class="icon icon-external" aria-hidden="true"><use href="#i-external"/></svg></a>
+          </div>
+          <template>
+            <h3>Kowshik’s verdict</h3>
+            <p class="verdict">I’d shortlist this for someone who already knows which ingredients they want in a scalp serum. I’d compare the label and pack size first. Hair-growth claims alone wouldn’t sway my decision.</p>
+            <h3>Pros</h3>
+            <ul><li>Clearly listed ingredients</li><li>A pump dispenser makes it easy to portion.</li></ul>
+            <h3>Cons</h3>
+            <ul><li>Repurchasing regularly adds to the cost. Individual results can vary.</li></ul>
+            <h3>Key specs</h3>
+            <ul class="specs"><li>Scalp serum</li><li>Pump dispenser</li><li>Redensyl and Capixyl</li></ul>
+            <p class="small">“Buy under” is my target price. Check Amazon for the current price and availability. <a href="https://pricehistory.app/p/bontress-pro-scalp-serum-fortified-redensyl-anagain-yyhKCaw8" target="_blank" rel="noopener noreferrer">Rating source <svg class="icon icon-external" aria-hidden="true"><use href="#i-external"/></svg></a></p>
+          </template>
+        </article>
+      </div>
+      <div class="empty" hidden>
+        <svg class="icon icon-search" aria-hidden="true"><use href="#i-search"/></svg>
+        <h3>No matching picks</h3>
+        <p>Try a different search or remove a filter.</p>
+        <button class="primary" data-reset>Show all picks</button>
+      </div>
+      <p class="catalog-note"><svg class="icon icon-info" aria-hidden="true"><use href="#i-info"/></svg> <span>“Buy under” is my target price in ₹. Ratings are snapshots on a five-star scale. Check Amazon for current prices and availability.</span></p>
     </section>
 
-    <!-- Featured Products / Top Picks Section -->
-    <section class="top-picks" id="top-picks">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Today's Top Picks</h2>
-                <p class="section-subtitle">Handpicked products that deliver exceptional value</p>
-            </div>
-            <div class="products-grid">
-                <!-- Product Card 1 -->
-                <article class="product-card" role="group" aria-labelledby="prod-title-1">
-                    <div class="product-badge best-seller">Best Seller</div>
-                    <div class="product-image">
-                        <a href="https://amzn.to/48NfzES" target="_blank" rel="noopener noreferrer nofollow">
-                            <img src="https://m.media-amazon.com/images/I/51rpbVmi9XL._SX425_.jpg" alt="Premium Wireless Earbuds with noise cancellation and 30-hour battery" loading="lazy">
-                        </a>
-                    </div>
-                    <div class="product-body">
-                        <h3 id="prod-title-1">Premium Wireless Earbuds</h3>
-                        <p class="product-excerpt">Experience studio-quality sound with advanced noise cancellation technology. Features ergonomic design, 30-hour playtime, IPX5 water resistance, and crystal-clear calls. Perfect for music lovers, commuters, and fitness enthusiasts!</p>
-                        <div class="product-rating">
-                            <span class="stars">★★★★★</span>
-                            <span class="rating-text">4.8 (2,450 reviews)</span>
-                        </div>
-                        <div class="product-actions">
-                            <a href="https://amzn.to/48NfzES" class="cta btn-amazon" target="_blank" rel="noopener noreferrer nofollow">Buy on Amazon</a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Product Card 2 -->
-                <article class="product-card" role="group" aria-labelledby="prod-title-2">
-                    <div class="product-badge editor-pick">Editor's Pick</div>
-                    <div class="product-image">
-                        <a href="https://amzn.to/48fsCPk" target="_blank" rel="noopener noreferrer nofollow">
-                            <img src="https://m.media-amazon.com/images/I/618LUuAljQL._SX425_.jpg" alt="Mechanical gaming keyboard with RGB lighting and tactile switches" loading="lazy" />
-                        </a>
-                    </div>
-                    <div class="product-body">
-                        <h3 id="prod-title-2">Mechanical Gaming Keyboard</h3>
-                        <p class="product-excerpt">Elevate your typing and gaming experience with tactile mechanical switches, customizable RGB backlighting, and durable construction. Features anti-ghosting technology and ergonomic design for marathon work sessions and intense gaming.</p>
-                        <div class="product-rating">
-                            <span class="stars">★★★★☆</span>
-                            <span class="rating-text">4.6 (1,890 reviews)</span>
-                        </div>
-                        <div class="product-actions">
-                            <a href="https://amzn.to/48fsCPk" class="cta btn-amazon" target="_blank" rel="noopener noreferrer nofollow">Buy on Amazon</a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Product Card 3 -->
-                <article class="product-card" role="group" aria-labelledby="prod-title-3">
-                    <div class="product-badge new-badge">New</div>
-                    <div class="product-image">
-                        <a href="https://amzn.to/4oq44rC" target="_blank" rel="noopener noreferrer nofollow">
-                            <img src="https://m.media-amazon.com/images/I/71ps0+9p7EL._SX425_.jpg" alt="Ergonomic monitor stand for desk organization" loading="lazy" />
-                        </a>
-                    </div>
-                    <div class="product-body">
-                        <h3 id="prod-title-3">Monitor Stand</h3>
-                        <p class="product-excerpt">Elevate your monitor to eye level, free up desk space, and reduce neck strain with this sturdy, minimalist stand—perfect for clean, ergonomic home office and dual‑screen setups.</p>
-                        <div class="product-rating">
-                            <span class="stars">★★★★★</span>
-                            <span class="rating-text">4.7 (3,200 reviews)</span>
-                        </div>
-                        <div class="product-actions">
-                            <a href="https://amzn.to/4oq44rC" class="cta btn-amazon" target="_blank" rel="noopener noreferrer nofollow">Buy on Amazon</a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Product Card 4 -->
-                <article class="product-card" role="group" aria-labelledby="prod-title-4">
-                    <div class="product-image">
-                        <a href="https://amzn.to/49Oc426" target="_blank" rel="noopener noreferrer nofollow">
-                            <img src="https://m.media-amazon.com/images/I/71fsvm84bwL._SX522_.jpg" alt="Amazon Fire TV Stick streaming device with Alexa voice control" loading="lazy" />
-                        </a>
-                    </div>
-                    <div class="product-body">
-                        <h3 id="prod-title-4">Amazon Fire TV Stick</h3>
-                        <p class="product-excerpt">Turn any TV into a smart streaming hub with Amazon Fire TV Stick—binge your favorite movies, shows, and apps in full HD with fast Wi‑Fi, Alexa voice control, and a compact plug‑and‑play design.</p>
-                        <div class="product-rating">
-                            <span class="stars">★★★★☆</span>
-                            <span class="rating-text">4.5 (950 reviews)</span>
-                        </div>
-                        <div class="product-actions">
-                            <a href="https://amzn.to/49Oc426" class="cta btn-amazon" target="_blank" rel="noopener noreferrer nofollow">Buy on Amazon</a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Product Card 5 -->
-                <article class="product-card" role="group" aria-labelledby="prod-title-5">
-                    <div class="product-badge best-seller">Amazon's Choice</div>
-                    <div class="product-image">
-                        <a href="https://amzn.to/4rqYQyB" target="_blank" rel="noopener noreferrer nofollow">
-                            <img src="https://m.media-amazon.com/images/I/71LtLdpisJL._SX522_.jpg" alt="Havells Adnis Room Heater with dual heat settings" loading="lazy" />
-                        </a>
-                    </div>
-                    <div class="product-body">
-                        <h3 id="prod-title-5">Havells Adnis Room Heater</h3>
-                        <p class="product-excerpt">Stay warm instantly with dual heat settings (900W/1800W) and smart overheat protection. Features adjustable thermostat, cool fan mode for summer, and fire-retardant safety—perfect for cozy winters and comfortable year-round use.</p>
-                        <div class="product-rating">
-                            <span class="stars">★★★★☆</span>
-                            <span class="rating-text">4.0 (1,056 reviews)</span>
-                        </div>
-                        <div class="product-actions">
-                            <a href="https://amzn.to/4rqYQyB" class="cta btn-amazon" target="_blank" rel="noopener noreferrer nofollow">Buy on Amazon</a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Product Card 6 -->
-                <article class="product-card" role="group" aria-labelledby="prod-title-6">
-                    <div class="product-image">
-                        <a href="https://amzn.to/3KcGO2m" target="_blank" rel="noopener noreferrer nofollow">
-                            <img src="https://m.media-amazon.com/images/I/71wgqBuZ+0L._SX522_.jpg" alt="Wireless 3-in-1 MagSafe charger for iPhone, AirPods and Apple Watch" loading="lazy">
-                        </a>
-                    </div>
-                    <div class="product-body">
-                        <h3 id="prod-title-6">Wireless Charging Pad</h3>
-                        <p class="product-excerpt">Qi2 Certified 3-in-1 MagSafe charger for iPhone, AirPods & Apple Watch. Features 2x faster charging, premium foldable design, and SafeCharge protection. Type-C compatible with 15W fast charging - the ultimate charging solution for your Apple ecosystem!</p>
-                        <div class="product-rating">
-                            <span class="stars">★★★★☆</span>
-                            <span class="rating-text">4.1 (197 reviews)</span>
-                        </div>
-                        <div class="product-actions">
-                            <a href="https://amzn.to/3KcGO2m" class="cta btn-amazon" target="_blank" rel="noopener noreferrer nofollow">Buy on Amazon</a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Product Card 7 -->
-                <article class="product-card" role="group" aria-labelledby="prod-title-7">
-                    <div class="product-badge editor-pick">Top Pick</div>
-                    <div class="product-image">
-                        <a href="https://amzn.to/4p19biX" target="_blank" rel="noopener noreferrer nofollow">
-                            <img src="https://m.media-amazon.com/images/I/81JJqbcfMZL._SX425_.jpg" alt="DJI Pocket 3 ND and CPL lens filter set with 6 pieces" loading="lazy" />
-                        </a>
-                    </div>
-                    <div class="product-body">
-                        <h3 id="prod-title-7">DJI Pocket 3 ND & CPL Lens Filter Set</h3>
-                        <p class="product-excerpt">A premium 6-piece magnetic filter set for DJI Pocket 3 that reduces harsh light, enhances colors, and prevents overexposure. Includes ND8–ND256 + CPL for clear, professional-quality shots in all conditions.</p>
-                        <div class="product-rating">
-                            <span class="stars">★★★★★</span>
-                            <span class="rating-text">Check reviews on Amazon</span>
-                        </div>
-                        <div class="product-actions">
-                            <a href="https://amzn.to/4p19biX" class="cta btn-amazon" target="_blank" rel="noopener noreferrer nofollow">Buy on Amazon</a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Product Card 8 -->
-                <article class="product-card" role="group" aria-labelledby="prod-title-8">
-                    <div class="product-badge new">New Arrival</div>
-                    <div class="product-image">
-                        <a href="https://amzn.to/4pOpfol" target="_blank" rel="noopener noreferrer nofollow">
-                            <img src="https://m.media-amazon.com/images/I/61YJt0vliYL._SX522_.jpg" alt="Prestige 30cm cast iron dosa tawa for traditional cooking" loading="lazy">
-                        </a>
-                    </div>
-                    <div class="product-body">
-                        <h3 id="prod-title-8">Prestige Cast Iron Dosa Tawa</h3>
-                        <p class="product-excerpt">Premium 30cm cast iron dosa tawa for crispy, perfect dosas every time. Features superior heat retention, even heat distribution, and traditional cooking excellence. Perfect for dosas, uttapam, parathas, and more. Durable and long-lasting!</p>
-                        <div class="product-rating">
-                            <span class="stars">★★★★★</span>
-                            <span class="rating-text">4.3 (3,200 reviews)</span>
-                        </div>
-                        <div class="product-actions">
-                            <a href="https://amzn.to/4pOpfol" class="cta btn-amazon" target="_blank" rel="noopener noreferrer nofollow">Buy on Amazon</a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Product Card 9 -->
-                <article class="product-card" role="group" aria-labelledby="prod-title-9">
-                    <div class="product-badge editor-pick">Editor's Pick</div>
-                    <div class="product-image">
-                        <a href="https://amzn.to/3Y4oF9Z" target="_blank" rel="noopener noreferrer nofollow">
-                            <img src="https://m.media-amazon.com/images/I/51hZtBRUFBL._SX425_.jpg" alt="Portronics ergonomic wireless mouse with silent click technology" loading="lazy">
-                        </a>
-                    </div>
-                    <div class="product-body">
-                        <h3 id="prod-title-9">Portronics Wireless Mouse</h3>
-                        <p class="product-excerpt">Ergonomic wireless mouse with precision optical tracking and silent click technology. Features 2.4GHz wireless connectivity, adjustable DPI settings, and long battery life. Perfect for work, gaming, and everyday computing with comfortable grip design!</p>
-                        <div class="product-rating">
-                            <span class="stars">★★★★☆</span>
-                            <span class="rating-text">4.2 (1,800 reviews)</span>
-                        </div>
-                        <div class="product-actions">
-                            <a href="https://amzn.to/3Y4oF9Z" class="cta btn-amazon" target="_blank" rel="noopener noreferrer nofollow">Buy on Amazon</a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Product Card 10 -->
-                <article class="product-card" role="group" aria-labelledby="prod-title-10">
-                    <div class="product-badge best-seller">Best Seller</div>
-                    <div class="product-image">
-                        <a href="https://amzn.to/3YacJDC" target="_blank" rel="noopener noreferrer nofollow">
-                            <img src="https://m.media-amazon.com/images/I/51oyae-bKfL._SX569_.jpg" alt="Bonstress Pro Hair Growth Serum with natural ingredients" loading="lazy">
-                        </a>
-                    </div>
-                    <div class="product-body">
-                        <h3 id="prod-title-10">Bonstress Pro Hair Growth Serum</h3>
-                        <p class="product-excerpt">Transform your hair with clinically-proven formula! Reduces hair fall by 85%, promotes thick & healthy growth, and strengthens from root to tip. Infused with natural ingredients for visible results in 4-6 weeks. Say goodbye to thinning hair and hello to gorgeous, voluminous locks!</p>
-                        <div class="product-rating">
-                            <span class="stars">★★★★★</span>
-                            <span class="rating-text">4.6 (5,400 reviews)</span>
-                        </div>
-                        <div class="product-actions">
-                            <a href="https://amzn.to/3YacJDC" class="cta btn-amazon" target="_blank" rel="noopener noreferrer nofollow">Buy on Amazon</a>
-                        </div>
-                    </div>
-                </article>
-            </div>
-        </div>
+    <section class="wrap block" id="blog" aria-labelledby="guides-title">
+      <h2 id="guides-title">Buying Guides</h2>
+      <div class="guides">
+        <article class="guide" id="guide-audio">
+          <img src="assets/guides/audio.webp" alt="" width="880" height="495" loading="lazy">
+          <div>
+            <span class="category">Audio</span>
+            <h3><button data-guide="guide-audio" aria-haspopup="dialog">Earbuds or headphones for your daily commute?<svg class="icon icon-external" aria-hidden="true"><use href="#i-external"/></svg></button></h3>
+            <p>Start with fit, battery life and how you carry your gear.</p>
+          </div>
+          <template>
+            <h3>Try the shape first</h3>
+            <p>If you wear glasses, check where the ear cushions meet the arms of the frame. That small gap can let traffic noise in. With earbuds, the right tip size matters more than the number of noise-cancelling modes. Try a different size in each ear if you need to.</p>
+            <h3>Count hours away from a charger</h3>
+            <p>An earbud case adds hours only when the buds are back inside it. For a long train journey, compare uninterrupted playback with noise cancellation on. For two short trips a day, a pocketable case may be the better trade.</p>
+            <h3>Think about your next call</h3>
+            <p>For a phone on the train and a laptop at work, look for multipoint pairing. If you routinely carry a bag and dislike in-ear tips, I’d start with the Sony over-ears.</p>
+            <button class="plain related" data-view="sony">See my pick <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </template>
+        </article>
+        <article class="guide" id="guide-desk">
+          <img src="assets/guides/desk.webp" alt="" width="880" height="495" loading="lazy">
+          <div>
+            <span class="category">Workspaces</span>
+            <h3><button data-guide="guide-desk" aria-haspopup="dialog">A better laptop setup for a small desk<svg class="icon icon-external" aria-hidden="true"><use href="#i-external"/></svg></button></h3>
+            <p>Three checks before you buy a monitor arm or keyboard.</p>
+          </div>
+          <template>
+            <h3>Measure the usable edge</h3>
+            <p>A drawer, curved lip or cable tray can leave too little room for a clamp. Measure the clear surface above and below the desk and compare it with the mount’s requirements.</p>
+            <h3>Check the back of the monitor</h3>
+            <p>Take the stand weight out of the equation. Compare the screen weight with the arm’s rating, then check the mounting hole pattern and space around the ports. Leave room for cables to move.</p>
+            <h3>Mock up the keyboard footprint</h3>
+            <p>Mark out the width of a compact keyboard on paper. Move the mouse beside it while keeping your most-used notebook open. If you need a number pad every day, a monitor arm may save more useful space than changing keyboards.</p>
+            <button class="plain related" data-view="stand">See my pick <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </template>
+        </article>
+        <article class="guide" id="guide-kitchen">
+          <img src="assets/guides/kitchen.webp" alt="" width="880" height="495" loading="lazy">
+          <div>
+            <span class="category">Kitchen</span>
+            <h3><button data-guide="guide-kitchen" aria-haspopup="dialog">How to choose a cast iron dosa tawa<svg class="icon icon-external" aria-hidden="true"><use href="#i-external"/></svg></button></h3>
+            <p>Match the size and weight to your stove and routine.</p>
+          </div>
+          <template>
+            <h3>Measure the base and the handles</h3>
+            <p>A 30 cm cooking surface gives you room to spread a large dosa, but the handles take extra space. Check that the tawa fits beside the pot you usually use for sambar.</p>
+            <h3>Plan for the weight</h3>
+            <p>Extra mass holds heat well between dosas. The trade-off comes when it’s time to move the pan to the sink. Look at the listed weight and grip shape, especially if you store it overhead.</p>
+            <h3>Decide how much upkeep suits you</h3>
+            <p>Cast iron rewards a routine of drying and lightly oiling the cooking surface after washing. If you make one dosa at a time and want a lighter pan, compare a smaller size before buying.</p>
+            <button class="plain related" data-view="tawa">See my pick <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </template>
+        </article>
+      </div>
     </section>
 
-    <!-- Categories Section -->
-    <section class="categories" id="categories">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Shop by Category</h2>
-                <p class="section-subtitle">Explore our curated product categories</p>
-            </div>
-            <div class="categories-grid">
-                <!-- 🔗 ADD CATEGORY LINKS - Replace # with your category page links -->
-                <a href="#" class="category-card" target="_blank" rel="noopener noreferrer">
-                    <div class="category-icon">🎧</div>
-                    <h3 class="category-name">Earbuds</h3>
-                    <p class="category-desc">Premium sound experiences</p>
-                </a>
-                <a href="#" class="category-card" target="_blank" rel="noopener noreferrer">
-                    <div class="category-icon">💻</div>
-                    <h3 class="category-name">Laptops</h3>
-                    <p class="category-desc">Latest technology essentials</p>
-                </a>
-                <a href="#" class="category-card" target="_blank" rel="noopener noreferrer">
-                    <div class="category-icon">🏋️</div>
-                    <h3 class="category-name">Fitness</h3>
-                    <p class="category-desc">Stay active and healthy</p>
-                </a>
-                <a href="#" class="category-card" target="_blank" rel="noopener noreferrer">
-                    <div class="category-icon">🏠</div>
-                    <h3 class="category-name">Home Essentials</h3>
-                    <p class="category-desc">Transform your living space</p>
-                </a>
-                <a href="#" class="category-card" target="_blank" rel="noopener noreferrer">
-                    <div class="category-icon">📱</div>
-                    <h3 class="category-name">Mobile Accessories</h3>
-                    <p class="category-desc">Enhance your devices</p>
-                </a>
-                <a href="#" class="category-card" target="_blank" rel="noopener noreferrer">
-                    <div class="category-icon">🎮</div>
-                    <h3 class="category-name">Gaming Gear</h3>
-                    <p class="category-desc">Level up your setup</p>
-                </a>
-            </div>
-        </div>
+    <section class="wrap block split" id="about" aria-labelledby="method-title">
+      <div>
+        <h2 id="method-title">How We Pick</h2>
+        <p class="lead">I’m Kowshik Mukkara. For each pick, I explain who it suits, what I’d pay and when I’d skip it.</p>
+        <a class="plain" href="#contact">Ask me a question <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+      <dl class="method">
+        <dt><svg class="icon icon-search" aria-hidden="true"><use href="#i-search"/></svg> Start with a real need</dt>
+        <dd>I look for features that solve a specific problem, from clearing a crowded desk to cutting down the noise on a commute.</dd>
+        <dt><svg class="icon icon-tag" aria-hidden="true"><use href="#i-tag"/></svg> Set a price worth paying</dt>
+        <dd>I compare specs, customer feedback and price history where available. Each “Buy under” figure is my spending limit for that pick.</dd>
+        <dt><svg class="icon icon-shield" aria-hidden="true"><use href="#i-shield"/></svg> Show the trade-offs</dt>
+        <dd>These are research-based picks. Quick View lists drawbacks and the source of each rating, converted to a five-star scale. As an Amazon Associate, I earn from qualifying purchases.</dd>
+      </dl>
     </section>
 
-    <!-- About Section -->
-    <section class="about-section" id="about">
-        <div class="container">
-            <div class="about-content">
-                <!-- Avatar / Image Placeholder -->
-                <div class="about-avatar">
-                    <div class="avatar-placeholder">
-                        <!-- 📸 REPLACE THIS WITH YOUR PHOTO - Add an <img> tag here -->
-                        <span class="avatar-initials">KM</span>
-                    </div>
-                </div>
-                
-                <!-- About Text Content -->
-                <div class="about-text">
-                    <!-- Small Heading -->
-                    <h2 class="about-heading">About Kowshik</h2>
-                    
-                    <!-- Main Paragraph - Edit this text to customize -->
-                    <p class="about-main-text">
-                        My name is Kowshik, and I curate and hand-pick the best products on Amazon. I focus on quality, value, and real usefulness—no random promotions, only what I actually believe in. This site is built to save people time and money by cutting through the noise.
-                    </p>
-                    
-                    <!-- Supporting Sentence - Edit this text to customize -->
-                    <p class="about-supporting-text">
-                        I explore categories like tech, lifestyle, study essentials, fitness, home, and more to bring you thoughtful recommendations.
-                    </p>
-                    
-                    <!-- Trust Line - Edit this text to customize -->
-                    <p class="about-trust-line">
-                        Every pick is researched, tested, and selected with care.
-                    </p>
-                </div>
-            </div>
-        </div>
+    <section class="wrap block split" id="contact" aria-labelledby="contact-title">
+      <div>
+        <h2 id="contact-title">Ask Kowshik</h2>
+        <p class="lead">Torn between two options? Tell me what you need, your budget and which models you’re considering.</p>
+      </div>
+      <form id="contact-form">
+        <label>Name<input required name="from_name" autocomplete="name" maxlength="100"></label>
+        <label>Email<input required type="email" name="reply_to" autocomplete="email" maxlength="254"></label>
+        <label class="wide">Subject <span>(optional)</span><input name="subject" maxlength="150"></label>
+        <label class="wide">Message<textarea required name="message" rows="4" maxlength="4000"></textarea></label>
+        <button type="submit" class="primary" disabled>Send message <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <p class="wide feedback" role="status"></p>
+      </form>
     </section>
-
-    <!-- Blog / Articles Preview -->
-    <section class="blog" id="blog">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title">Latest Articles</h2>
-                <p class="section-subtitle">In-depth reviews and buying guides</p>
-            </div>
-            <div class="articles-grid">
-                <!-- 🔗 ADD BLOG ARTICLE LINKS - Replace # with your blog post URLs -->
-                <article class="article-card">
-                    <div class="article-content">
-                        <h3 class="article-title">The Ultimate Guide to Choosing Wireless Earbuds in 2024</h3>
-                        <p class="article-excerpt">Everything you need to know about battery life, noise cancellation, sound quality, and finding the perfect pair for your lifestyle.</p>
-                        <a href="#" class="article-link">Read More →</a>
-                    </div>
-                </article>
-                <article class="article-card">
-                    <div class="article-content">
-                        <h3 class="article-title">Best Ergonomic Office Chairs for Remote Workers</h3>
-                        <p class="article-excerpt">Comfort and productivity go hand in hand. Discover the top-rated chairs that support your back and enhance your workday.</p>
-                        <a href="#" class="article-link">Read More →</a>
-                    </div>
-                </article>
-                <article class="article-card">
-                    <div class="article-content">
-                        <h3 class="article-title">Smart Home Essentials: Must-Have Products for 2024</h3>
-                        <p class="article-excerpt">Transform your home into a connected, efficient space with these carefully selected smart devices and accessories.</p>
-                        <a href="#" class="article-link">Read More →</a>
-                    </div>
-                </article>
-                <article class="article-card">
-                    <div class="article-content">
-                        <h3 class="article-title">Fitness Trackers Compared: Which One Fits Your Goals?</h3>
-                        <p class="article-excerpt">A comprehensive comparison of the best fitness trackers, their features, and which one matches your health and fitness objectives.</p>
-                        <a href="#" class="article-link">Read More →</a>
-                    </div>
-                </article>
-            </div>
+    <section class="wrap newsletter" aria-labelledby="newsletter-title">
+      <div>
+        <h2 id="newsletter-title">Get the next shortlist</h2>
+        <p>New picks and buying guides, straight to your inbox.</p>
+      </div>
+      <form id="newsletterForm">
+        <div>
+          <input type="email" name="email" placeholder="Your email address" aria-label="Email for newsletter" required autocomplete="email" maxlength="254">
+          <button class="primary" type="submit" disabled>Subscribe <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
         </div>
+        <p class="feedback" role="status"></p>
+      </form>
     </section>
+  </main>
 
-    <!-- Trust & Benefit Section -->
-    <section class="trust-section">
-        <div class="container">
-            <div class="trust-grid">
-                <div class="trust-item">
-                    <div class="trust-icon">✓</div>
-                    <h3 class="trust-title">Honest Reviews</h3>
-                    <p class="trust-desc">Unbiased, detailed reviews based on real-world testing and research.</p>
-                </div>
-                <div class="trust-item">
-                    <div class="trust-icon">⭐</div>
-                    <h3 class="trust-title">Curated Choices</h3>
-                    <p class="trust-desc">Only the best products make it to our recommendations.</p>
-                </div>
-                <div class="trust-item">
-                    <div class="trust-icon">⏱️</div>
-                    <h3 class="trust-title">Time-Saving Guides</h3>
-                    <p class="trust-desc">Comprehensive buying guides to help you make informed decisions quickly.</p>
-                </div>
-                <div class="trust-item">
-                    <div class="trust-icon">🔄</div>
-                    <h3 class="trust-title">Updated Recommendations</h3>
-                    <p class="trust-desc">Our picks are regularly updated to reflect the latest products and prices.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section class="contact-section" id="contact">
-        <div class="container">
-            <div class="contact-content">
-                <div class="section-header">
-                    <h2 class="section-title">Contact Me</h2>
-                    <p class="section-subtitle">If you have a question, suggestion, or collaboration, send me a message here.</p>
-                </div>
-                <form class="contact-form" id="contact-form">
-                    <input type="text" name="from_name" placeholder="Your Name" required aria-label="Your Name" />
-                    <input type="email" name="reply_to" placeholder="Your Email" required aria-label="Your Email" />
-                    <input type="text" name="subject" placeholder="Subject" aria-label="Subject" />
-                    <textarea name="message" placeholder="Your Message" required aria-label="Your Message"></textarea>
-                    <button type="submit" class="btn btn-primary">Send Message</button>
-                </form>
-                <p id="status-message" class="status-message"></p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Newsletter / CTA Section -->
-    <section class="newsletter">
-        <div class="container">
-            <div class="newsletter-content">
-                <h2 class="newsletter-title">Stay Updated</h2>
-                <p class="newsletter-subtitle">Get the latest product recommendations and exclusive deals delivered to your inbox.</p>
-                <form class="newsletter-form" id="newsletterForm">
-                    <input type="email" class="newsletter-input" placeholder="Enter your email address" required aria-label="Email address">
-                    <button type="submit" class="btn btn-primary">Subscribe</button>
-                </form>
-                <p class="newsletter-privacy">We respect your privacy. Unsubscribe at any time.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h3 class="footer-brand logo-handwritten">Kowshik's Picks</h3>
-                    <p class="footer-author">by kowshik mukkara</p>
-                    <p class="footer-disclosure">As an Amazon Associate, I earn from qualifying purchases.</p>
-                </div>
-                <div class="footer-section">
-                    <h4 class="footer-title">Navigation</h4>
-                    <ul class="footer-links">
-                        <li><a href="#home">Home</a></li>
-                        <li><a href="#categories">Categories</a></li>
-                        <li><a href="#top-picks">Top Picks</a></li>
-                        <li><a href="#blog">Blog</a></li>
-                        <li><a href="#about">About</a></li>
-                        <li><a href="#contact">Contact</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h4 class="footer-title">Connect</h4>
-                    <div class="social-links">
-                        <!-- 🔗 ADD YOUR SOCIAL MEDIA LINKS - Replace # with your profile URLs -->
-                        <a href="#" class="social-link" aria-label="Instagram" target="_blank" rel="noopener noreferrer">Instagram</a>
-                        <a href="#" class="social-link" aria-label="Twitter" target="_blank" rel="noopener noreferrer">X / Twitter</a>
-                        <a href="#" class="social-link" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                    </div>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2024 kowshik mukkara. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
-
-    <!-- EmailJS SDK -->
-    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-    <script>
-        // Initialize EmailJS with your Public Key
-        (function () {
-            emailjs.init("Zxep3rg4dFIATCWa0"); // ← replace this
-        })();
-    </script>
-    
-    <!-- Your main script -->
-    <script src="script.js"></script>
+  <footer class="wrap">
+    <a class="brand" href="#home" aria-label="Kowshik’s Picks home"><img src="assets/mark.svg" alt="" width="38" height="36"><span>Kowshik’s <b>Picks</b></span></a>
+    <p>© 2026 Kowshik Mukkara</p>
+    <a href="#home">Back to top <svg class="icon icon-down" aria-hidden="true"><use href="#i-down"/></svg></a>
+  </footer>
+  <dialog aria-labelledby="dialog-title" id="preview">
+    <button class="icon-button close" aria-label="Close" autofocus><svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <div class="dialog-inner"></div>
+  </dialog>
 </body>
 </html>
